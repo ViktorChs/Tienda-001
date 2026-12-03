@@ -11,10 +11,28 @@
   var STORE = Number(cfg.STORE_ID) || 1;
   var STORE_NAME = 'la tienda';
 
-  if (!BASE || !KEY || KEY.indexOf('TU_') === 0) return;
-
   var overlay = null;
   var closed = false;
+  var readyResolve = null;
+  var ready = new Promise(function (resolve) { readyResolve = resolve; });
+
+  function settleReady() {
+    if (readyResolve) { var fn = readyResolve; readyResolve = null; fn(); }
+  }
+
+  function expose() {
+    window.GHStoreGate = {
+      ready: ready,
+      check: function () { return check(); },
+      isClosed: function () { return closed; }
+    };
+  }
+
+  if (!BASE || !KEY || KEY.indexOf('TU_') === 0) {
+    settleReady();
+    expose();
+    return;
+  }
 
   function esc(s) {
     var d = document.createElement('span');
@@ -51,11 +69,13 @@
     if (overlay) { overlay.remove(); overlay = null; }
     document.documentElement.style.overflow = '';
     closed = false;
+    settleReady();
   }
 
   function lock(title, message, retry) {
     closed = true;
     render(title, message, retry);
+    settleReady();
   }
 
   function checkLocal() {
@@ -115,8 +135,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.GHStoreGate = {
-    check: function () { return check(); },
-    isClosed: function () { return closed; }
-  };
+  expose();
 })();

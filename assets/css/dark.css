@@ -411,3 +411,86 @@ html.dark .cm-list .cm-chip:hover { background: var(--gh-cat-soft) !important; c
 /* Scrollbars */
 html.dark .pm-info::-webkit-scrollbar-thumb { background: var(--gh-surface-3) !important; }
 html.dark * { scrollbar-color: var(--gh-surface-3) transparent; }
+
+/* ============================================================
+   Boot gate: evita ver template antes de hidratar Supabase.
+   ============================================================ */
+html.gh-booting,
+html.gh-booting body { overflow: hidden !important; }
+html.gh-booting { background: #f4f5f7; }
+html.gh-booting.dark { background: #070510; }
+html.gh-booting body {
+    background-color: #f4f5f7 !important;
+    background-image: none !important;
+}
+html.gh-booting.dark body { background-color: #070510 !important; }
+html.gh-booting body > * { visibility: hidden !important; }
+html.gh-booting body > #gh-store-gate,
+html.gh-booting body > #gh-boot-error,
+html.gh-booting > #gh-boot-error { visibility: visible !important; }
+
+#gh-boot-error {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483002;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f4f5f7;
+    color: #111827;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    text-align: center;
+}
+html.dark #gh-boot-error { background: #070510; color: #f3f4f6; }
+html.gh-boot-failed #gh-boot-error { display: flex; }
+.gh-boot-error-in {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.gh-boot-error-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: rgba(17, 24, 39, 0.06);
+    border: 1px solid rgba(17, 24, 39, 0.1);
+    font-size: 24px;
+    font-weight: 800;
+}
+html.dark .gh-boot-error-mark {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.gh-boot-error-in h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+.gh-boot-error-in p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+html.dark .gh-boot-error-in p { color: #a1a1aa; }
+#gh-boot-retry {
+    margin-top: 6px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #111827;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+html.dark #gh-boot-retry { background: #f3f4f6; color: #111827; }
+#gh-boot-retry:active { transform: scale(0.98); }
