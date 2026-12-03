@@ -16,7 +16,7 @@ window.GIGA_CONFIG = {
   // Todas las consultas del sitio filtran por este store_id.
   // Para otra tienda: cambia STORE_ID (o que el Worker lo inyecte por subdominio).
   STORE_ID: 1,
-  STORE_SLUG: 'maniaworld',
+  STORE_SLUG: 'tienda-001',
   // Fallback local si la RPC store_product_usage aun no esta aplicada.
   PLAN_TIER: 'empresarial',
 
@@ -26,10 +26,11 @@ window.GIGA_CONFIG = {
   OX1_ANON_KEY: 'sb_publishable_MLdr8wFcc2vG9npNtUg38g_Dg_uxodE',
   WS_REF: 'isnbkqgzncjgttijzlmo',
 
-  // Branding dinamico. brand.js reemplaza MANIAWORLD/GIGAHEARTZ en el DOM.
-  // Para Tienda-002/003 cambia name (y domain/email si tienes dominio propio).
+  // Branding dinamico. El nombre, logo, colores y contacto reales vienen
+  // de Supabase (settings). Aqui solo defines el dominio/correo de respaldo
+  // si algun HTML antiguo aun los muestra antes de hidratar los datos.
   BRAND: {
-    name: 'MANIAWORLD',
+    name: '',
     domain: 'gigahertzstore.com',
     email: 'soporte@gigahertzstore.com',
     whatsapp: '584121049705'

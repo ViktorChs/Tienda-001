@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
-    <title>Ubicación - MANIAWORLD</title>
+    <title>Ubicación</title>
     <script src="assets/js/theme.js?v=20261026"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ox1.js?v=20261112"></script>
@@ -353,7 +353,7 @@
             map.on('load', () => {
                 wrap.classList.add('is-ready');
                 const s = (window.GigaData && GigaData.store) ? GigaData.store() : {};
-                const nm = String(s.name || 'MANIAWORLD').replace(/</g, '&lt;');
+                const nm = String(s.name || 'la tienda').replace(/</g, '&lt;');
                 const ad = String(s.address || 'Zulia, Venezuela').replace(/</g, '&lt;');
                 marker = new maplibregl.Marker({ color: '#7c3aed' })
                     .setLngLat(storeCoord)

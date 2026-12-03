@@ -6,7 +6,7 @@
 --
 --  Que hace:
 --    1. Crea la tabla stores.
---    2. Agrega store_id (default 1 = tienda actual MANIAWORLD) a todas
+--    2. Agrega store_id (default 1 = tienda inicial) a todas
 --       las tablas de catalogo/contenido/pedidos.
 --    3. admins.store_id: a que tienda pertenece cada administrador.
 --    4. RLS por tienda: un admin solo escribe/lee lo de SU tienda.
@@ -28,7 +28,7 @@ create table if not exists public.stores (
 );
 
 insert into public.stores (id, slug, name)
-values (1, 'maniaworld', 'MANIAWORLD')
+values (1, 'tienda-001', 'Mi Tienda')
 on conflict (id) do nothing;
 
 select setval('public.stores_id_seq', greatest((select coalesce(max(id), 1) from public.stores), 1));

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#7c3aed">
-    <title>Producto - MANIAWORLD</title>
-    <meta id="ppMetaDesc" name="description" content="Detalle del producto en MANIAWORLD.">
+    <title>Producto</title>
+    <meta id="ppMetaDesc" name="description" content="Detalle del producto.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
@@ -1026,7 +1026,7 @@
             };
             var storeName = function () {
                 var s = window.GigaData && GigaData.store ? GigaData.store() : {};
-                return s.name || 'MANIAWORLD';
+                return s.name || 'la tienda';
             };
             var productId = function () {
                 var p = new URLSearchParams(location.search);
@@ -1211,7 +1211,7 @@
                 if (!p) return;
                 var store = window.GigaData && GigaData.store ? GigaData.store() : {};
                 var url = location.href;
-                var storeN = store.name || 'MANIAWORLD';
+                var storeN = store.name || 'la tienda';
                 var DEFAULT_TPL = '{name} - {sub} | {storeName}';
                 var tpl = (store.shareTemplate && store.shareTemplate.trim()) ? store.shareTemplate : DEFAULT_TPL;
                 var raw = window.ghTemplate ? ghTemplate(tpl, { storeName: storeN, name: p.name, sub: p.sub || '', url: url }) : (p.name + ' - ' + storeN);

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
-    <title>Checkout / Cotización - MANIAWORLD</title>
+    <title>Checkout / Cotización</title>
     <script src="assets/js/theme.js?v=20261026"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ox1.js?v=20261112"></script>
@@ -546,7 +546,7 @@
                 const DEFAULT_TPL = '*Cotización - {storeName}*\n\n*Nombre:* {name}\n*Ubicación:* {location}\n*Método de pago:* {paymentMethod}\n\n*Productos:*\n{items}\n\n*Total estimado:* {total}';
                 const tpl = (store.messageTemplate && store.messageTemplate.trim()) ? store.messageTemplate : DEFAULT_TPL;
                 const text = window.ghTemplate ? ghTemplate(tpl, {
-                    storeName: store.name || 'MANIAWORLD',
+                    storeName: store.name || 'la tienda',
                     name: nombre,
                     location: ubicacion,
                     paymentMethod: metodo,

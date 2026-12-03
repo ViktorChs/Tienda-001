@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
-    <title>Catálogo - MANIAWORLD</title>
+    <title>Catálogo</title>
     <script src="assets/js/theme.js?v=20261026"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ox1.js?v=20261112"></script>
@@ -2834,11 +2834,11 @@
                 const DEFAULT_TPL = '{name} — {sub} | {storeName}';
                 const tpl = (store.shareTemplate && store.shareTemplate.trim()) ? store.shareTemplate : DEFAULT_TPL;
                 const raw = window.ghTemplate ? ghTemplate(tpl, {
-                    storeName: store.name || 'MANIAWORLD',
+                    storeName: store.name || 'la tienda',
                     name: current.name,
                     sub: current.sub,
                     url: base
-                }) : (current.name + ' — ' + current.sub + ' | MANIAWORLD');
+                }) : (current.name + ' — ' + current.sub + ' | ' + (store.name || 'la tienda'));
                 const text = encodeURIComponent(raw);
                 const waBase = window.waLink ? waLink(store.whatsapp || '', raw) : ('https://wa.me/?text=' + text);
                 return {
@@ -3534,7 +3534,7 @@
 
             function setMeta() {
                 var scope = state.section || state.subcat || state.cat;
-                var brandName = (window.GigaData && GigaData.store && GigaData.store().name) || 'MANIAWORLD';
+                var brandName = (window.GigaData && GigaData.store && GigaData.store().name) || 'la tienda';
                 document.title = (scope ? scope + ' | ' : '') + 'Catálogo — ' + brandName;
             }
 

@@ -9,7 +9,7 @@
   var BASE = String(cfg.SUPABASE_URL || '').replace(/\/+$/, '');
   var KEY = String(cfg.SUPABASE_ANON_KEY || '');
   var STORE = Number(cfg.STORE_ID) || 1;
-  var STORE_NAME = cfg.STORE_SLUG || 'la tienda';
+  var STORE_NAME = 'la tienda';
 
   if (!BASE || !KEY || KEY.indexOf('TU_') === 0) return;
 

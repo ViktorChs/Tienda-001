@@ -1,5 +1,5 @@
 -- ============================================================
---  MANIAWORLD / GIGAHEARTZ  -  Esquema Supabase  (v2)
+--  Plantilla de tienda  -  Esquema Supabase  (v2)
 -- ============================================================
 --  Ejecutar completo en:  Supabase -> SQL Editor -> New query -> Run
 --
@@ -305,7 +305,7 @@ create policy "images auth delete" on storage.objects for delete to authenticate
 insert into public.settings (id, data)
 values (1, '{
   "store": {
-    "name": "MANIAWORLD",
+    "name": "Mi Tienda",
     "whatsapp": "",
     "phone": "+58 (212) 555-GIGA",
     "email": "soporte@gigahertzstore.com",

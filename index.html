@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
     
-    <title>MANIAWORLD</title>
+    <title>Tienda</title>
     <script src="assets/js/theme.js?v=20261026"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ox1.js?v=20261112"></script>
@@ -1349,7 +1349,7 @@
                 <div class="flex flex-col items-center mb-8 text-center">
                     <span class="text-purple-600 font-bold text-xs uppercase tracking-widest mb-2 bg-purple-50 px-3 py-1 rounded-full border border-purple-100">Ayuda rápida</span>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Preguntas Frecuentes</h3>
-                    <p class="text-gray-500 text-sm mt-1 max-w-md">Todo lo que necesitas saber antes de comprar en MANIAWORLD.</p>
+                    <p class="text-gray-500 text-sm mt-1 max-w-md">Todo lo que necesitas saber antes de comprar.</p>
                 </div>
 
                 <div class="faq-card">
@@ -2050,11 +2050,11 @@
                 const DEFAULT_TPL = '{name} — {sub} | {storeName}';
                 const tpl = (store.shareTemplate && store.shareTemplate.trim()) ? store.shareTemplate : DEFAULT_TPL;
                 const raw = window.ghTemplate ? ghTemplate(tpl, {
-                    storeName: store.name || 'MANIAWORLD',
+                    storeName: store.name || 'la tienda',
                     name: current.name,
                     sub: current.sub,
                     url: base
-                }) : (current.name + ' — ' + current.sub + ' | MANIAWORLD');
+                }) : (current.name + ' — ' + current.sub + ' | ' + (store.name || 'la tienda'));
                 const text = encodeURIComponent(raw);
                 const waBase = window.waLink ? waLink(store.whatsapp || '', raw) : ('https://wa.me/?text=' + text);
                 return {

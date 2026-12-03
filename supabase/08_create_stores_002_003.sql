@@ -125,5 +125,5 @@ select st.id,
        public.store_is_open(st.id) as open,
        public.store_plan_limits(st.subscription_tier) as limits
   from public.stores st
- where st.slug in ('maniaworld', 'tienda-002', 'tienda-003')
+ where st.id in (1, 2, 3)
  order by st.id;

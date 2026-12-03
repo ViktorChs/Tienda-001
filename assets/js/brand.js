@@ -1,7 +1,8 @@
 /*
  * brand.js - branding dinamico por tienda.
- * Lee GIGA_CONFIG.BRAND y reemplaza los textos heredados de MANIAWORLD
- * sin tocar scripts, estilos ni campos de formulario.
+ * Lee GIGA_CONFIG.BRAND y aplica dominio/correo sin tocar scripts,
+ * estilos ni campos de formulario. El nombre visual lo aplica store.js
+ * con los datos reales de Supabase.
  */
 (function () {
   'use strict';
@@ -9,15 +10,11 @@
   var cfg = window.GIGA_CONFIG || {};
   var brand = cfg.BRAND || {};
   var name = String(brand.name || '').trim();
-  if (!name) return;
 
-  var rules = [
-    [/\bMANIAWORLD\b/g, name],
-    [/\bGIGAHEARTZ\b/g, name],
-    [/\bGigahertz Store\b/gi, name]
-  ];
+  var rules = [];
   if (brand.domain) rules.push([/gigahertzstore\.com/gi, String(brand.domain)]);
   if (brand.email) rules.push([/soporte@gigahertzstore\.com/gi, String(brand.email)]);
+  if (!rules.length) return;
 
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
 

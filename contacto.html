@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
-    <title>Contacto - MANIAWORLD</title>
+    <title>Contacto</title>
     <script src="assets/js/theme.js?v=20261026"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ox1.js?v=20261112"></script>
@@ -396,7 +396,7 @@
                 const DEFAULT_TPL = '*Mensaje desde {storeName}*\n\n*Nombre:* {name}\n*Asunto:* {subject}\n*Mensaje:* {message}';
                 const tpl = (store.contactTemplate && store.contactTemplate.trim()) ? store.contactTemplate : DEFAULT_TPL;
                 const text = window.ghTemplate ? ghTemplate(tpl, {
-                    storeName: store.name || 'MANIAWORLD',
+                    storeName: store.name || 'la tienda',
                     name: nombre,
                     subject: asunto,
                     message: mensaje
