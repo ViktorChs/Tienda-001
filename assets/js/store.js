@@ -17,8 +17,23 @@
 
   var SB = window.GigaSB;
   var GD = window.GigaData;
+
+  function signalHydrated(ok, reason) {
+    try {
+      window.dispatchEvent(new CustomEvent('gh:hydrated', {
+        detail: { ok: ok !== false, reason: reason || '' }
+      }));
+    } catch (e) {}
+  }
+
   if (!SB || !SB.isConfigured() || !GD) {
-    if (SB && !SB.isConfigured()) console.warn('[store] Supabase no configurado (assets/js/config.js). Se muestra el HTML estatico.');
+    if (SB && !SB.isConfigured()) {
+      console.warn('[store] Supabase no configurado (assets/js/config.js). Se muestra el HTML estatico.');
+      signalHydrated(true, 'static');
+    } else {
+      console.warn('[store] Faltan dependencias para hidratar el storefront.');
+      signalHydrated(false, 'dependencies');
+    }
     return;
   }
 
@@ -621,6 +636,11 @@
 
   GD.ready.then(function (D) {
     D = D || {};
+    if (D.ok === false) {
+      console.warn('[store] No se pudo hidratar desde Supabase:', D.error || 'Error de carga');
+      signalHydrated(false, D.error || 'data');
+      return;
+    }
     var hasCfg = D.settings && Object.keys(D.settings).length;
     if (hasCfg) {
       if (window.GHTheme && window.GHTheme.setDefault) {
@@ -634,6 +654,7 @@
       hideEmptySections();
       bindSearch();
       window.dispatchEvent(new CustomEvent('gh:ready'));
+      signalHydrated(true);
       return;
     }
 
@@ -670,7 +691,9 @@
     if (combosSec && !combos.length) combosSec.style.display = 'none';
 
     window.dispatchEvent(new CustomEvent('gh:ready'));
+    signalHydrated(true);
   }).catch(function (e) {
     console.warn('[store] No se pudo hidratar desde Supabase:', e.message);
+    signalHydrated(false, e.message || 'data');
   });
 })();

@@ -21,8 +21,14 @@
   var STORE_ID = (window.GIGA_CONFIG && window.GIGA_CONFIG.STORE_ID) || 1;
   var D = {
     settings: {}, themes: [], categories: [], subcategories: [],
-    products: [], comboItems: [], builderSlots: [], builderParts: []
+    products: [], comboItems: [], builderSlots: [], builderParts: [],
+    ok: true, error: null
   };
+
+  function fail(e) {
+    D.ok = false;
+    if (!D.error) D.error = (e && e.message) || String(e || 'Error de carga');
+  }
 
   // Toda consulta del sitio queda acotada a la tienda actual.
   function scoped(params) {
@@ -33,21 +39,21 @@
 
   function order(table, cols) {
     return SB.get(table, scoped({ select: cols || '*', order: 'position.asc,id.asc' }))
-      .then(function (r) { return r || []; }).catch(function () { return []; });
+      .then(function (r) { return r || []; }).catch(function (e) { fail(e); return []; });
   }
 
   if (SB && SB.isConfigured()) {
     D.ready = Promise.all([
       SB.get('settings', scoped({ select: 'data' }))
-        .then(function (r) { D.settings = (r && r[0] && r[0].data) || {}; }).catch(function () {}),
-      SB.get('themes', scoped({ select: '*', order: 'id.asc' })).then(function (r) { D.themes = r || []; }).catch(function () {}),
+        .then(function (r) { D.settings = (r && r[0] && r[0].data) || {}; }).catch(function (e) { fail(e); }),
+      SB.get('themes', scoped({ select: '*', order: 'id.asc' })).then(function (r) { D.themes = r || []; }).catch(function (e) { fail(e); }),
       order('categories').then(function (r) { D.categories = r; }),
       order('subcategories').then(function (r) { D.subcategories = r; }),
       order('products').then(function (r) { D.products = r; }),
-      SB.get('combo_items', scoped({ select: '*', order: 'position.asc' })).then(function (r) { D.comboItems = r || []; }).catch(function () {}),
+      SB.get('combo_items', scoped({ select: '*', order: 'position.asc' })).then(function (r) { D.comboItems = r || []; }).catch(function (e) { fail(e); }),
       order('builder_slots').then(function (r) { D.builderSlots = r; }),
       SB.get('builder_parts', scoped({ select: '*', order: 'slot_id.asc,position.asc,id.asc' }))
-        .then(function (r) { D.builderParts = r || []; }).catch(function () {})
+        .then(function (r) { D.builderParts = r || []; }).catch(function (e) { fail(e); })
     ]).then(function () { return D; });
   } else {
     D.ready = Promise.resolve(D);
