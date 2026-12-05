@@ -2556,6 +2556,7 @@ var VIEW_ICO = {
     d.share = $('#shareTpl', mount) ? $('#shareTpl', mount).value : '';
     d.heroShow = $('#hero_show', mount) ? $('#hero_show', mount).checked : undefined;
     d.catCarousel = $('#cat_carousel_show', mount) ? $('#cat_carousel_show', mount).checked : undefined;
+    d.faqShow = $('#home_faq_show', mount) ? $('#home_faq_show', mount).checked : undefined;
     var lf = mount.querySelector('input[type=hidden][data-k="logo"]');
     d.logo = lf ? lf.value : undefined;
     d.sections = $all('[data-visible]', mount).map(function (cb, i) {
@@ -2575,6 +2576,7 @@ var VIEW_ICO = {
     if (d.share != null && $('#shareTpl', mount)) $('#shareTpl', mount).value = d.share;
     if (d.heroShow != null && $('#hero_show', mount)) $('#hero_show', mount).checked = d.heroShow;
     if (d.catCarousel != null && $('#cat_carousel_show', mount)) $('#cat_carousel_show', mount).checked = d.catCarousel;
+    if (d.faqShow != null && $('#home_faq_show', mount)) $('#home_faq_show', mount).checked = d.faqShow;
     if (d.logo != null) {
       var lf = mount.querySelector('input[type=hidden][data-k="logo"]');
       var lp = mount.querySelector('[data-prev="logo"]');
@@ -2620,6 +2622,8 @@ var VIEW_ICO = {
         '</div></div>';
       var cardCats = '<div class="card"><h3>Carrusel de categorías</h3><p class="desc">Carrusel de categorías de productos que aparece al final de la portada.</p>' +
         '<div class="check"><input type="checkbox" id="cat_carousel_show"' + (home.showCategoryCarousel !== false ? ' checked' : '') + '><span>Mostrar carrusel de categorías en la portada</span></div></div>';
+      var cardFaq = '<div class="card"><h3>Preguntas frecuentes</h3><p class="desc">Muestra la sección de preguntas frecuentes al final de la portada.</p>' +
+        '<div class="check"><input type="checkbox" id="home_faq_show"' + (home.showFaq !== false ? ' checked' : '') + '><span>Mostrar preguntas frecuentes</span></div></div>';
       var cardTextos = '<div class="card"><h3>Textos de secciones</h3><div class="row">' +
         fld('texts.combos.badge', 'Combos · badge', texts.combos && texts.combos.badge) +
         fld('texts.combos.title', 'Combos · título', texts.combos && texts.combos.title) +
@@ -2641,7 +2645,7 @@ var VIEW_ICO = {
 
       var panes = [
         { k: 'general', l: 'General', html: cardStore + cardSchedule },
-        { k: 'portada', l: 'Portada', html: cardLogo + cardHero + cardCats },
+        { k: 'portada', l: 'Portada', html: cardLogo + cardHero + cardCats + cardFaq },
         { k: 'textos', l: 'Textos', html: cardTextos + cardSec },
         { k: 'pagos', l: 'Pagos', html: cardPay },
         { k: 'mensajes', l: 'Mensajes', html: cardMsg1 + cardMsg2 + cardMsg3 }
@@ -2753,6 +2757,7 @@ var VIEW_ICO = {
     out.hero.showLogo = $('#hero_show').checked;
     out.home = out.home || {};
     out.home.showCategoryCarousel = $('#cat_carousel_show').checked;
+    out.home.showFaq = $('#home_faq_show').checked;
     var logoInp = root.querySelector('input[type=hidden][data-k="logo"]');
     if (logoInp) {
       out.store.logo = logoInp.value.trim();

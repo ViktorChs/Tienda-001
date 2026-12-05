@@ -310,8 +310,14 @@
       setText(bsSec, 'h3', s.texts.bestSellers.title);
       setText(bsSec, 'p', s.texts.bestSellers.subtitle);
     }
+    applyFaq(s.home);
     hydrateSections(s.sections);
     hydrateContact(s.store);
+  }
+
+  function applyFaq(home) {
+    var faq = document.getElementById('faq');
+    if (faq) faq.style.display = (home && home.showFaq === false) ? 'none' : '';
   }
 
   /* Rellena datos de contacto en [data-gh] (teléfono, whatsapp, correo, etc.) */

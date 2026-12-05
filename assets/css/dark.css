@@ -133,7 +133,6 @@ html.dark .category-card,
 html.dark .product-card,
 html.dark .nav-dd-panel,
 html.dark .nav-dd-cats,
-html.dark .faq-card,
 html.dark .md-panel,
 html.dark .cd-panel,
 html.dark .pm-modal,
@@ -152,6 +151,12 @@ html.dark .info-card,
 html.dark .btt {
     background: rgb(7, 5, 16) !important;
     border-color: var(--gh-border) !important;
+    color: var(--gh-text) !important;
+}
+
+html.dark .faq-card {
+    background: var(--gh-card-bg, rgb(7, 5, 16)) !important;
+    border-color: color-mix(in srgb, var(--gh-text) 12%, var(--gh-bg)) !important;
     color: var(--gh-text) !important;
 }
 
@@ -200,8 +205,9 @@ html.dark .cr-count,
 html.dark .combo-specs li,
 html.dark .combo-cpu-line2,
 html.dark .cm-cpu2,
-html.dark .cf-reset,
-html.dark .faq-answer { color: var(--gh-text-3) !important; }
+html.dark .cf-reset { color: var(--gh-text-3) !important; }
+
+html.dark .faq-answer { color: color-mix(in srgb, var(--gh-text) 68%, var(--gh-bg)) !important; }
 
 /* Botones de cierre / iconos */
 html.dark .md-close,

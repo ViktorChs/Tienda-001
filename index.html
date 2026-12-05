@@ -16,7 +16,7 @@
     <script src="assets/js/store-gate.js?v=20261203"></script>
 <script src="assets/js/data.js?v=20261203"></script>
     <script src="assets/js/hero-canvas.js?v=20261104"></script>
-    <link rel="stylesheet" href="assets/css/dark.css?v=20261203">
+    <link rel="stylesheet" href="assets/css/dark.css?v=20261204">
     <link rel="stylesheet" href="assets/css/glow-cards.css?v=20261135">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -203,16 +203,28 @@
 
         /* ===== FAQ ===== */
         .faq-wrap { margin-top: 72px; }
+        .faq-badge {
+            color: var(--gh-brand, #7c3aed);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff));
+            padding: 4px 12px;
+            border-radius: 9999px;
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #ffffff));
+        }
         .faq-card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(229, 231, 235, 0.9);
+            background: var(--gh-card-bg, var(--gh-surface, #ffffff));
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 10%, var(--gh-bg, #ffffff));
             border-radius: 1.5rem;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 20px 45px color-mix(in srgb, var(--gh-text, #111827) 8%, transparent);
             padding: 10px 24px;
             max-width: 720px;
             margin: 0 auto;
         }
-        .faq-item { border-bottom: 1px solid #eef0f3; }
+        .faq-item { border-bottom: 1px solid color-mix(in srgb, var(--gh-text, #111827) 8%, var(--gh-bg, #ffffff)); }
         .faq-item:last-child { border-bottom: 0; }
         .faq-head {
             display: flex;
@@ -225,7 +237,7 @@
             background: none;
             font-size: 14px;
             font-weight: 700;
-            color: #111827;
+            color: var(--gh-text, #111827);
             text-align: left;
             cursor: pointer;
             transition: color 140ms ease, transform 160ms var(--pm-ease-out);
@@ -235,7 +247,7 @@
             width: 17px;
             height: 17px;
             flex-shrink: 0;
-            color: #7c3aed;
+            color: var(--gh-brand, #7c3aed);
             transition: transform 200ms var(--pm-ease-out);
         }
         .faq-item.is-open .faq-head svg { transform: rotate(180deg); }
@@ -251,11 +263,11 @@
             padding-bottom: 17px;
             font-size: 13.5px;
             line-height: 1.7;
-            color: #4b5563;
+            color: color-mix(in srgb, var(--gh-text, #111827) 62%, var(--gh-bg, #ffffff));
             max-width: 70ch;
         }
         @media (hover: hover) and (pointer: fine) {
-            .faq-head:hover { color: #6d28d9; }
+            .faq-head:hover { color: var(--gh-brand, #7c3aed); }
         }
         @media (prefers-reduced-motion: reduce) {
             .faq-panel { transition: none; }
@@ -1294,7 +1306,7 @@
     <section id="combos" class="py-8 px-0 sm:px-8 sm:py-16 bg-white/80 backdrop-blur-md border-t border-gray-200 relative z-20">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col items-center mb-6 sm:mb-10 text-center px-4">
-                <span class="text-purple-600 font-bold text-xs uppercase tracking-widest mb-2 bg-purple-50 px-3 py-1 rounded-full border border-purple-100">Arma y ahorra</span>
+                <span class="faq-badge">Arma y ahorra</span>
                 <h3 class="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Combos Mania</h3>
                 <p class="text-gray-500 text-sm mt-1 max-w-md">Equipos listos para jugar y trabajar. Elige el tuyo y llévalo completo.</p>
             </div>
@@ -1325,7 +1337,7 @@
     <section id="lo-mas-vendido" class="py-8 px-0 sm:px-8 sm:py-16 bg-white/80 backdrop-blur-md border-t border-gray-200 relative z-20">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col items-center mb-6 sm:mb-10 text-center px-4">
-                <span class="text-purple-600 font-bold text-xs uppercase tracking-widest mb-2 bg-purple-50 px-3 py-1 rounded-full border border-purple-100">Tendencias del Mes</span>
+                <span class="faq-badge">Tendencias del Mes</span>
                 <h3 class="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Lo Más Vendido & Catálogo Destacado</h3>
                 <p class="text-gray-500 text-sm mt-1 max-w-md">Los equipos y componentes preferidos por nuestra comunidad en zulia y toda Venezuela.</p>
             </div>
@@ -1346,9 +1358,9 @@
             </div>
 
             <!-- FAQ -->
-            <div class="faq-wrap">
+            <div id="faq" class="faq-wrap">
                 <div class="flex flex-col items-center mb-8 text-center">
-                    <span class="text-purple-600 font-bold text-xs uppercase tracking-widest mb-2 bg-purple-50 px-3 py-1 rounded-full border border-purple-100">Ayuda rápida</span>
+                    <span class="faq-badge">Ayuda rápida</span>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Preguntas Frecuentes</h3>
                     <p class="text-gray-500 text-sm mt-1 max-w-md">Todo lo que necesitas saber antes de comprar.</p>
                 </div>
@@ -2575,6 +2587,6 @@
         })();
     </script>
     <!-- Datos dinamicos (Supabase): config/sb/data ya cargados en <head> -->
-    <script src="assets/js/store.js?v=20261203"></script>
+    <script src="assets/js/store.js?v=20261204"></script>
 </body>
 </html>
