@@ -2864,12 +2864,13 @@ var VIEW_ICO = {
   /* =========================================================
    *  Temas / Festivos
    * ========================================================= */
-  var COLOR_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'catColorDark', 'bg', 'surface', 'cardBg', 'text', 'darkBg', 'darkSurface', 'cardBgDark', 'darkText', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
+  var COLOR_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'catColorDark', 'bg', 'surface', 'cardBg', 'text', 'darkBg', 'darkSurface', 'darkSurface2', 'cardBgDark', 'darkText', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
   var COLOR_DEFAULTS = {
     catColor: '#7c3aed',
     catColorDark: '#a78bfa',
     cardBg: '#ffffff',
     cardBgDark: '#070510',
+    darkSurface2: '#171a21',
     footerDarkFrom: '#0a0714',
     footerDarkTo: '#0f0a1e',
     footerDarkBorder: '#2a2f3a',
@@ -2888,6 +2889,7 @@ var VIEW_ICO = {
     text: 'Color de texto',
     darkBg: 'Fondo de la página (noche)',
     darkSurface: 'Fondo de paneles (noche)',
+    darkSurface2: 'Fondo de secciones (noche)',
     cardBgDark: 'Fondo de tarjetas de producto (noche)',
     darkText: 'Color de texto (noche)',
     footerDarkFrom: 'Footer oscuro · inicio',
@@ -3011,7 +3013,7 @@ var VIEW_ICO = {
         '</div></div>';
 
       var LIGHT_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'bg', 'surface', 'cardBg', 'text'];
-      var DARK_KEYS = ['darkBg', 'darkSurface', 'cardBgDark', 'darkText', 'catColorDark', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
+      var DARK_KEYS = ['darkBg', 'darkSurface', 'darkSurface2', 'cardBgDark', 'darkText', 'catColorDark', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
       function colorInputs(keys, c, mode) {
         return keys.map(function (k) {
           var val = c[k] === 'transparent' ? (COLOR_DEFAULTS[k] || '#ffffff') : (c[k] || COLOR_DEFAULTS[k] || '#7c3aed');

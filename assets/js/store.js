@@ -66,6 +66,7 @@
         ';--gh-text:' + v('text', '#111827') + ';}',
       'html.dark{--gh-bg:' + v('darkBg', '#0b0b12') +
         ';--gh-surface:' + v('darkSurface', '#141422') +
+        ';--gh-surface-2:' + v('darkSurface2', '#171a21') +
         ';--gh-card-bg:' + bg('cardBgDark', '#070510') +
         ';--gh-text:' + v('darkText', '#e5e7eb') +
         ';--gh-cat-color:' + hex6(c.catColorDark, hex6(c.catColor, '#a78bfa')) +

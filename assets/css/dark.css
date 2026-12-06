@@ -70,7 +70,7 @@ html.dark .bg-white\/85,
 html.dark .bg-white\/90,
 html.dark .bg-white\/95 { background-color: var(--gh-surface) !important; }
 
-html.dark .bg-gray-50 { background-color: rgb(23, 26, 33) !important; }
+html.dark .bg-gray-50 { background-color: var(--gh-surface-2, #171a21) !important; }
 html.dark .bg-gray-100 { background-color: var(--gh-surface-2) !important; }
 html.dark .bg-gray-200,
 html.dark .bg-gray-200\/60 { background-color: var(--gh-surface-3) !important; }
