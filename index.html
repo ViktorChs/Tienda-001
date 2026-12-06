@@ -561,13 +561,13 @@
             height: 46px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            background: linear-gradient(135deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent);
             opacity: 0;
             transform: translateY(16px);
             pointer-events: none;

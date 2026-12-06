@@ -403,7 +403,7 @@
             .cd-checkout:hover { background: #6d28d9; }
         }
 
-        /* ===== Back to top ===== */
+                /* ===== Back to top ===== */
         .btt {
             position: fixed;
             right: 22px;
@@ -413,13 +413,13 @@
             height: 46px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            background: linear-gradient(135deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent);
             opacity: 0;
             transform: translateY(16px);
             pointer-events: none;
@@ -854,7 +854,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .pm-close:hover { background: #ffffff; color: #111827; }
-            .pm-buy:hover { box-shadow: 0 14px 28px rgba(124, 58, 237, 0.4); }
+            .pm-buy:hover { box-shadow: 0 14px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent); }
             .pm-share:hover { background: #ede9fe; }
             .pm-fav:hover { border-color: #ddd6fe; color: #7c3aed; }
             .pm-acc-head:hover { color: #6d28d9; }
@@ -1288,7 +1288,7 @@
             .cd-checkout:hover { background: #6d28d9; }
         }
 
-        /* ===== Back to top ===== */
+                /* ===== Back to top ===== */
         .btt {
             position: fixed;
             right: 22px;
@@ -1298,13 +1298,13 @@
             height: 46px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            background: linear-gradient(135deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent);
             opacity: 0;
             transform: translateY(16px);
             pointer-events: none;
@@ -1739,7 +1739,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .pm-close:hover { background: #ffffff; color: #111827; }
-            .pm-buy:hover { box-shadow: 0 14px 28px rgba(124, 58, 237, 0.4); }
+            .pm-buy:hover { box-shadow: 0 14px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent); }
             .pm-share:hover { background: #ede9fe; }
             .pm-fav:hover { border-color: #ddd6fe; color: #7c3aed; }
             .pm-acc-head:hover { color: #6d28d9; }

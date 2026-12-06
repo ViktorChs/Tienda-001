@@ -291,6 +291,16 @@ html.dark .app-tabs {
 html.dark .app-tab { color: var(--gh-text-3) !important; }
 html.dark .app-tab.is-active { color: var(--gh-purple-2) !important; background: var(--gh-purple-soft-2) !important; }
 
+/* Boton agregar al carrito (cards): usa color de tema */
+.gh-add-btn {
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff)) !important;
+    color: var(--gh-brand, #7c3aed) !important;
+}
+.gh-add-btn:hover {
+    background: var(--gh-brand, #7c3aed) !important;
+    color: #fff !important;
+}
+
 /* Logo del hero: brillo blanco para contrastar del fondo oscuro */
 html.dark .hero-logo-img {
     filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 42px rgba(255, 255, 255, 0.55)) !important;
