@@ -1900,13 +1900,13 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: var(--gh-surface, #ffffff);
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 0.9rem;
             padding: 9px 11px;
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cf-input:focus-within { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cf-input:focus-within { border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cf-input span { font-size: 13px; font-weight: 700; color: #9ca3af; }
         .cf-input input {
             width: 100%;
@@ -1915,7 +1915,7 @@
             outline: none;
             font-size: 13.5px;
             font-weight: 600;
-            color: #111827;
+            color: var(--gh-text, #111827);
             font-family: inherit;
             background: none;
             -moz-appearance: textfield;
@@ -1932,7 +1932,7 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: #e5e7eb;
+            background: color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 999px;
         }
         .cf-range-fill {
@@ -1940,7 +1940,7 @@
             height: 100%;
             left: 0;
             width: 100%;
-            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            background: linear-gradient(90deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             border-radius: 999px;
         }
         .cf-range input[type="range"] {
@@ -1955,15 +1955,17 @@
             -webkit-appearance: none;
             appearance: none;
         }
+        .cf-range input[type="range"]#cfLo { z-index: 3; }
+        .cf-range input[type="range"]#cfHi { z-index: 4; }
         .cf-range input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             pointer-events: auto;
             width: 20px;
             height: 20px;
             border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid #7c3aed;
-            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+            background: var(--gh-bg, #ffffff);
+            border: 3px solid var(--gh-brand, #7c3aed);
+            box-shadow: 0 2px 8px color-mix(in srgb, var(--gh-brand, #7c3aed) 35%, transparent);
             cursor: grab;
             transition: transform 120ms var(--pm-ease-out);
         }
@@ -1973,9 +1975,9 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid #7c3aed;
-            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+            background: var(--gh-bg, #ffffff);
+            border: 3px solid var(--gh-brand, #7c3aed);
+            box-shadow: 0 2px 8px color-mix(in srgb, var(--gh-brand, #7c3aed) 35%, transparent);
             cursor: grab;
         }
         .cr {
@@ -3391,9 +3393,10 @@
             /* Re-lee el DOM tras la hidratacion dinamica (evento gh:ready). */
             function refreshData() {
                 data = buildData();
-                absMin = data.length ? Math.min.apply(null, data.map(d => d.price)) : 0;
-                absMax = data.length ? Math.max.apply(null, data.map(d => d.price)) : 0;
-                [loRange, hiRange].forEach(r => { r.min = absMin; r.max = absMax; });
+                absMin = data.length ? Math.floor(Math.min.apply(null, data.map(d => d.price))) : 0;
+                absMax = data.length ? Math.ceil(Math.max.apply(null, data.map(d => d.price))) : 0;
+                if (absMax < absMin) absMax = absMin;
+                [loRange, hiRange].forEach(r => { r.min = absMin; r.max = absMax; r.step = '1'; });
                 state.min = absMin;
                 state.max = absMax;
                 SUB_SET = new Set(data.map(d => d.subcat).filter(Boolean));
@@ -3402,6 +3405,7 @@
                 if (!data.length) { state.cat = ''; state.subcat = ''; state.subcats = null; state.section = ''; refreshCatLabel(); }
                 minInp.placeholder = String(absMin);
                 maxInp.placeholder = String(absMax);
+                loRange.disabled = hiRange.disabled = (absMin === absMax);
                 syncRangeUI();
                 apply();
             }
@@ -3470,12 +3474,14 @@
 
             loRange.addEventListener('input', () => {
                 state.min = Math.min(parseInt(loRange.value, 10), state.max);
+                if (parseInt(loRange.value, 10) > state.max) loRange.value = state.max;
                 resetPage();
                 syncRangeUI();
                 apply();
             });
             hiRange.addEventListener('input', () => {
                 state.max = Math.max(parseInt(hiRange.value, 10), state.min);
+                if (parseInt(hiRange.value, 10) < state.min) hiRange.value = state.min;
                 resetPage();
                 syncRangeUI();
                 apply();
