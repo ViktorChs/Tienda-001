@@ -2557,6 +2557,11 @@ var VIEW_ICO = {
     d.heroShow = $('#hero_show', mount) ? $('#hero_show', mount).checked : undefined;
     d.catCarousel = $('#cat_carousel_show', mount) ? $('#cat_carousel_show', mount).checked : undefined;
     d.faqShow = $('#home_faq_show', mount) ? $('#home_faq_show', mount).checked : undefined;
+    d.faqItems = $all('.faq-admin-item', mount).map(function (row) {
+      var q = row.querySelector('[data-faq-q]');
+      var a = row.querySelector('[data-faq-a]');
+      return { q: q ? q.value : '', a: a ? a.value : '' };
+    });
     var lf = mount.querySelector('input[type=hidden][data-k="logo"]');
     d.logo = lf ? lf.value : undefined;
     d.sections = $all('[data-visible]', mount).map(function (cb, i) {
@@ -2577,6 +2582,28 @@ var VIEW_ICO = {
     if (d.heroShow != null && $('#hero_show', mount)) $('#hero_show', mount).checked = d.heroShow;
     if (d.catCarousel != null && $('#cat_carousel_show', mount)) $('#cat_carousel_show', mount).checked = d.catCarousel;
     if (d.faqShow != null && $('#home_faq_show', mount)) $('#home_faq_show', mount).checked = d.faqShow;
+    if (Array.isArray(d.faqItems) && $('#faqList', mount)) {
+      $('#faqList', mount).innerHTML = d.faqItems.map(function (it, i) {
+        return '<div class="faq-admin-item" data-faq-i="' + i + '" style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">' +
+          '<div class="field"><label>Pregunta ' + (i + 1) + '</label><input type="text" data-faq-q="' + i + '" value="' + esc(it.q || '') + '"></div>' +
+          '<div class="field" style="margin-bottom:8px"><label>Respuesta</label><textarea data-faq-a="' + i + '" style="min-height:84px">' + esc(it.a || '') + '</textarea></div>' +
+          '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn danger small" data-faq-del="' + i + '">Eliminar</button></div>' +
+        '</div>';
+      }).join('');
+      $all('.faq-admin-item', $('#faqList', mount)).forEach(function (row) {
+        var del = row.querySelector('[data-faq-del]');
+        if (!del) return;
+        del.addEventListener('click', function () {
+          row.remove();
+          $all('.faq-admin-item', $('#faqList', mount)).forEach(function (r, i) {
+            r.dataset.faqI = i;
+            var q = r.querySelector('[data-faq-q]'); var a = r.querySelector('[data-faq-a]'); var lbl = r.querySelector('label'); var d2 = r.querySelector('[data-faq-del]');
+            if (q) q.dataset.faqQ = i; if (a) a.dataset.faqA = i; if (lbl) lbl.textContent = 'Pregunta ' + (i + 1); if (d2) d2.dataset.faqDel = i;
+          });
+          mount.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    }
     if (d.logo != null) {
       var lf = mount.querySelector('input[type=hidden][data-k="logo"]');
       var lp = mount.querySelector('[data-prev="logo"]');
@@ -2622,8 +2649,25 @@ var VIEW_ICO = {
         '</div></div>';
       var cardCats = '<div class="card"><h3>Carrusel de categorías</h3><p class="desc">Carrusel de categorías de productos que aparece al final de la portada.</p>' +
         '<div class="check"><input type="checkbox" id="cat_carousel_show"' + (home.showCategoryCarousel !== false ? ' checked' : '') + '><span>Mostrar carrusel de categorías en la portada</span></div></div>';
-      var cardFaq = '<div class="card"><h3>Preguntas frecuentes</h3><p class="desc">Muestra la sección de preguntas frecuentes al final de la portada.</p>' +
-        '<div class="check"><input type="checkbox" id="home_faq_show"' + (home.showFaq !== false ? ' checked' : '') + '><span>Mostrar preguntas frecuentes</span></div></div>';
+      var faqItems = (home.faq && Array.isArray(home.faq.items) && home.faq.items.length) ? home.faq.items : [
+        { q: '¿Realizan envíos a toda Venezuela?', a: 'Sí. Despachamos a zulia (24-48h), Valencia y Maracaibo (48-72h) y al resto del país en 3 a 5 días hábiles. El envío es gratis en compras superiores a $100 y también ofrecemos recolección en tienda sin costo adicional.' },
+        { q: '¿Qué medios de pago aceptan?', a: 'Aceptamos transferencia bancaria, Pago Móvil, Zelle, tarjetas de crédito y débito, y pago contra entrega en zonas cubiertas. Todos los precios se muestran en dólares y puedes consultar el precio de referencia en bolívares desde la ficha de cada producto.' },
+        { q: '¿Los productos tienen garantía?', a: 'Todo producto nuevo incluye 12 meses de garantía por fallas de fabricación, con soporte directo de nuestro equipo técnico en zulia. Los equipos repotenciados incluyen 6 meses de garantía y se detallan en la ficha de cada artículo.' },
+        { q: '¿Puedo ver el producto antes de comprarlo?', a: 'Sí. Agendamos cita presencial en nuestra tienda de zulia para que veas y pruebes el equipo antes de decidir. Escríbenos por WhatsApp con el nombre del producto y te confirmamos disponibilidad para demo.' },
+        { q: '¿Aceptan cambios o devoluciones?', a: 'Tienes 7 días calendario desde la entrega para solicitar cambio o devolución, siempre que el producto esté sellado y con su empaque completo. Si el producto llega defectuoso, asumimos el recolección y el reemplazo sin costo para ti.' },
+        { q: '¿Cómo consulto la disponibilidad de un producto?', a: 'Abre la ficha del producto y revisa la sección de especificaciones, donde aparece el stock actual. También puedes escribirnos por WhatsApp o usar el formulario de contacto y te confirmamos existencias y tiempo de reposición en el mismo día.' }
+      ];
+      function faqRowHtml(it, i) {
+        return '<div class="faq-admin-item" data-faq-i="' + i + '" style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">' +
+          '<div class="field"><label>Pregunta ' + (i + 1) + '</label><input type="text" data-faq-q="' + i + '" value="' + esc(it.q || '') + '"></div>' +
+          '<div class="field" style="margin-bottom:8px"><label>Respuesta</label><textarea data-faq-a="' + i + '" style="min-height:84px">' + esc(it.a || '') + '</textarea></div>' +
+          '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn danger small" data-faq-del="' + i + '">Eliminar</button></div>' +
+        '</div>';
+      }
+      var cardFaq = '<div class="card"><h3>Preguntas frecuentes</h3><p class="desc">Muestra y edita las preguntas frecuentes de la portada.</p>' +
+        '<div class="check" style="margin-bottom:12px"><input type="checkbox" id="home_faq_show"' + (home.showFaq !== false ? ' checked' : '') + '><span>Mostrar preguntas frecuentes</span></div>' +
+        '<div id="faqList">' + faqItems.map(faqRowHtml).join('') + '</div>' +
+        '<button type="button" class="btn" id="faqAdd">+ Agregar pregunta</button></div>';
       var cardTextos = '<div class="card"><h3>Textos de secciones</h3><div class="row">' +
         fld('texts.combos.badge', 'Combos · badge', texts.combos && texts.combos.badge) +
         fld('texts.combos.title', 'Combos · título', texts.combos && texts.combos.title) +
@@ -2659,6 +2703,39 @@ var VIEW_ICO = {
       mount.innerHTML = html;
 
       wireForm([{ k: 'logo', t: 'image' }], mount, {});
+
+      var faqList = $('#faqList', mount);
+      function bindFaqRow(row) {
+        var del = row.querySelector('[data-faq-del]');
+        if (!del) return;
+        del.addEventListener('click', function () {
+          row.remove();
+          renumberFaq();
+          scheduleDraft();
+        });
+      }
+      function renumberFaq() {
+        $all('.faq-admin-item', faqList).forEach(function (row, i) {
+          row.dataset.faqI = i;
+          var q = row.querySelector('[data-faq-q]');
+          var a = row.querySelector('[data-faq-a]');
+          var lbl = row.querySelector('label');
+          if (q) q.dataset.faqQ = i;
+          if (a) a.dataset.faqA = i;
+          if (lbl) lbl.textContent = 'Pregunta ' + (i + 1);
+          var d = row.querySelector('[data-faq-del]'); if (d) d.dataset.faqDel = i;
+        });
+      }
+      $all('.faq-admin-item', faqList).forEach(bindFaqRow);
+      var faqAdd = $('#faqAdd', mount);
+      if (faqAdd) faqAdd.addEventListener('click', function () {
+        var i = $all('.faq-admin-item', faqList).length;
+        faqList.insertAdjacentHTML('beforeend', faqRowHtml({ q: '', a: '' }, i));
+        bindFaqRow(faqList.lastElementChild);
+        scheduleDraft();
+        var q = faqList.lastElementChild && faqList.lastElementChild.querySelector('[data-faq-q]');
+        if (q) q.focus();
+      });
 
       var va = $('#viewActions');
       if (va) {
@@ -2758,6 +2835,12 @@ var VIEW_ICO = {
     out.home = out.home || {};
     out.home.showCategoryCarousel = $('#cat_carousel_show').checked;
     out.home.showFaq = $('#home_faq_show').checked;
+    out.home.faq = out.home.faq || {};
+    out.home.faq.items = $all('.faq-admin-item', root).map(function (row) {
+      var q = row.querySelector('[data-faq-q]');
+      var a = row.querySelector('[data-faq-a]');
+      return { q: q ? q.value.trim() : '', a: a ? a.value.trim() : '' };
+    }).filter(function (it) { return it.q || it.a; });
     var logoInp = root.querySelector('input[type=hidden][data-k="logo"]');
     if (logoInp) {
       out.store.logo = logoInp.value.trim();

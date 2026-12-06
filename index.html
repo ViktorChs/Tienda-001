@@ -2211,19 +2211,20 @@
         })();
     </script>
     <script>
-        document.querySelectorAll('.faq-head').forEach(head => {
-            head.addEventListener('click', () => {
-                const item = head.parentElement;
-                const open = !item.classList.contains('is-open');
-                document.querySelectorAll('.faq-item.is-open').forEach(other => {
-                    other.classList.remove('is-open');
-                    other.querySelector('.faq-head').setAttribute('aria-expanded', 'false');
-                });
-                if (open) {
-                    item.classList.add('is-open');
-                    head.setAttribute('aria-expanded', 'true');
-                }
+        document.addEventListener('click', (e) => {
+            const head = e.target.closest('.faq-head');
+            if (!head) return;
+            const item = head.closest('.faq-item');
+            if (!item) return;
+            const open = !item.classList.contains('is-open');
+            document.querySelectorAll('.faq-item.is-open').forEach(other => {
+                if (other === item) return;
+                other.classList.remove('is-open');
+                const h = other.querySelector('.faq-head');
+                if (h) h.setAttribute('aria-expanded', 'false');
             });
+            item.classList.toggle('is-open', open);
+            head.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
     </script>
     <!-- Back to top -->

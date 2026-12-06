@@ -317,7 +317,34 @@
 
   function applyFaq(home) {
     var faq = document.getElementById('faq');
-    if (faq) faq.style.display = (home && home.showFaq === false) ? 'none' : '';
+    if (!faq) return;
+    faq.style.display = (home && home.showFaq === false) ? 'none' : '';
+    var items = home && home.faq && Array.isArray(home.faq.items) ? home.faq.items : null;
+    if (!items) return;
+    var card = faq.querySelector('.faq-card');
+    if (!card) return;
+    if (!items.length) { faq.style.display = 'none'; return; }
+    card.innerHTML = items.map(function (it) {
+      var q = String(it && it.q || '').trim();
+      var a = String(it && it.a || '').trim();
+      if (!q && !a) return '';
+      return '<div class="faq-item">' +
+        '<button class="faq-head" type="button" aria-expanded="false">' +
+          '<span></span>' +
+          '<svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="faq-panel"><div><p class="faq-answer"></p></div></div>' +
+      '</div>';
+    }).filter(Boolean).join('') || card.innerHTML;
+    var rows = card.querySelectorAll('.faq-item');
+    var filled = items.filter(function (it) { return String(it && (it.q || it.a) || '').trim(); });
+    Array.prototype.forEach.call(rows, function (row, i) {
+      var it = filled[i] || {};
+      var qEl = row.querySelector('.faq-head span');
+      var aEl = row.querySelector('.faq-answer');
+      if (qEl) qEl.textContent = String(it.q || '');
+      if (aEl) aEl.textContent = String(it.a || '');
+    });
   }
 
   /* Rellena datos de contacto en [data-gh] (teléfono, whatsapp, correo, etc.) */
