@@ -92,10 +92,10 @@ html.dark .text-gray-500 { color: var(--gh-text-3) !important; }
 html.dark .text-gray-400 { color: #6f7787 !important; }
 
 html.dark .text-purple-700,
-html.dark .text-purple-600 { color: var(--gh-purple) !important; }
-html.dark .text-purple-500 { color: var(--gh-purple) !important; }
-html.dark .text-purple-400 { color: var(--gh-purple-2) !important; }
-html.dark .hover\:text-purple-600:hover { color: var(--gh-purple-2) !important; }
+html.dark .text-purple-600 { color: var(--gh-brand-light, var(--gh-purple)) !important; }
+html.dark .text-purple-500 { color: var(--gh-brand-light, var(--gh-purple)) !important; }
+html.dark .text-purple-400 { color: var(--gh-brand-light, var(--gh-purple-2)) !important; }
+html.dark .hover\:text-purple-600:hover { color: var(--gh-brand-light, var(--gh-purple-2)) !important; }
 
 html.dark .border-gray-100,
 html.dark .border-gray-200,
@@ -168,9 +168,9 @@ html.dark .pick-card:hover { border-color: rgba(167, 139, 250, 0.55) !important;
 
 html.dark .nav-dd-cat:hover:not(.is-active),
 html.dark .nav-item:hover,
-html.dark .md-links a:hover { background: var(--gh-purple-soft) !important; color: var(--gh-purple-2) !important; }
+html.dark .md-links a:hover { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 16%, transparent) !important; color: var(--gh-brand-light, #c4b5fd) !important; }
 html.dark .nav-dd-cat.is-active,
-html.dark .nav-item.is-active { background: var(--gh-purple-soft-2) !important; }
+html.dark .nav-item.is-active { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 24%, transparent) !important; }
 
 /* Texto dentro de componentes */
 html.dark .product-name,
