@@ -89,7 +89,7 @@
       '.hover\\:text-purple-600:hover{color:var(--gh-brand)!important}',
       '.text-purple-500{color:var(--gh-brand)!important}',
       '.text-purple-700{color:var(--gh-brand-dark)!important}',
-      '.border-purple-100{border-color:color-mix(in srgb,var(--gh-brand) 22%,#fff)!important}',
+      '.border-purple-100{border-color:color-mix(in srgb,var(--gh-brand) 22%,var(--gh-bg))!important}',
       '.border-purple-200{border-color:color-mix(in srgb,var(--gh-brand) 30%,#fff)!important}',
       '.border-purple-600{border-color:var(--gh-brand)!important}',
       '.ring-purple-600{--tw-ring-color:var(--gh-brand)!important}',

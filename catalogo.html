@@ -2002,9 +2002,9 @@
         .cr-count {
             font-size: 11.5px;
             font-weight: 700;
-            color: #7c3aed;
-            background: #f5f3ff;
-            border: 1px solid #ede9fe;
+            color: var(--gh-brand, #7c3aed);
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff));
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #ffffff));
             padding: 4px 12px;
             border-radius: 999px;
             white-space: nowrap;
@@ -2015,16 +2015,16 @@
             width: 100%;
             box-sizing: border-box;
             padding: 11px 16px 11px 41px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 999px;
             font-size: 13.5px;
             font-weight: 500;
             font-family: inherit;
-            color: #111827;
-            background: #ffffff;
+            color: var(--gh-text, #111827);
+            background: var(--gh-surface, #ffffff);
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cr-search input:focus { outline: none; border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cr-search input:focus { outline: none; border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cr-search input::placeholder { color: #9ca3af; }
         .cr-break { display: none; }
         @media (max-width: 1023.98px) {
@@ -2038,13 +2038,13 @@
             gap: 7px;
             flex-shrink: 0;
             padding: 10px 15px;
-            border: 1px solid #ddd6fe;
-            background: #faf5ff;
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #ffffff));
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 8%, var(--gh-bg, #ffffff));
             border-radius: 999px;
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
-            color: #6d28d9;
+            color: var(--gh-brand, #6d28d9);
             cursor: pointer;
             transition: background-color 140ms ease, transform 140ms var(--pm-ease-out);
         }

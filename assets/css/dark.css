@@ -100,7 +100,7 @@ html.dark .hover\:text-purple-600:hover { color: var(--gh-brand-light, var(--gh-
 html.dark .border-gray-100,
 html.dark .border-gray-200,
 html.dark .border-gray-200\/40 { border-color: var(--gh-border) !important; }
-html.dark .border-purple-100 { border-color: #3a2c6b !important; }
+html.dark .border-purple-100 { border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important; }
 html.dark .border-white\/90 { border-color: var(--gh-border) !important; }
 html.dark .divide-gray-100 > * + *,
 html.dark .divide-gray-200 > * + * { border-color: var(--gh-border) !important; }
@@ -320,14 +320,27 @@ html.dark .cr {
 }
 html.dark .cr-head { border-bottom-color: var(--gh-border) !important; }
 html.dark .cr-count {
-    background: var(--gh-purple-soft) !important;
-    border-color: #3a2c6b !important;
-    color: var(--gh-purple-2) !important;
+    background: color-mix(in srgb, var(--gh-brand, #a78bfa) 14%, transparent) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important;
+    color: var(--gh-brand-light, #c4b5fd) !important;
 }
 html.dark .cr-search svg { color: var(--gh-text-3) !important; }
+html.dark .cr-search input {
+    background: var(--gh-surface-2, #171a21) !important;
+    border-color: var(--gh-border) !important;
+    color: var(--gh-text) !important;
+}
+html.dark .cr-search input:focus {
+    border-color: var(--gh-brand, #a855f7) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 18%, transparent) !important;
+}
 html.dark .cr-empty p { color: var(--gh-text-2) !important; }
 html.dark .cr-empty small { color: var(--gh-text-3) !important; }
-html.dark .cf-sheet-btn { background: var(--gh-purple-soft) !important; border-color: #3a2c6b !important; color: var(--gh-purple-2) !important; }
+html.dark .cf-sheet-btn { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 14%, transparent) !important; border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important; color: var(--gh-brand-light, #c4b5fd) !important; }
+html.dark .cf {
+    background: var(--gh-surface, rgb(7, 5, 16)) !important;
+    border-color: var(--gh-border) !important;
+}
 
 /* Modal de producto: refinado para modo oscuro */
 html.dark .pm-media { background: var(--gh-surface-3) !important; }
