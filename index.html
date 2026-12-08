@@ -2216,7 +2216,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
     </button>
 
-    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/cart.js?v=20261208"></script>
     <script>
         (function () {
             const badge = document.getElementById('cartCount');
@@ -2310,7 +2310,7 @@
                 const wrap = btn.closest('.qty');
                 const id = decodeURIComponent((wrap ? wrap.dataset.id : btn.dataset.id) || '');
                 if (!id) return;
-                const item = GigaCart.all().find(i => i.id === id);
+                const item = GigaCart.all().find(i => String(i.id) === String(id));
                 if (!item) return;
                 if (action === 'inc') GigaCart.setQty(id, item.qty + 1);
                 if (action === 'dec') GigaCart.setQty(id, item.qty - 1);

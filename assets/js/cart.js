@@ -20,16 +20,19 @@
         window.dispatchEvent(new CustomEvent('cart:change', { detail: items }));
     }
 
+    function normId(id) { return String(id == null ? '' : id); }
+
     window.GigaCart = {
         all: function () { return read().slice(); },
         add: function (product) {
             const items = read();
-            const found = items.find(function (i) { return i.id === product.id; });
+            const pid = normId(product.id);
+            const found = items.find(function (i) { return normId(i.id) === pid; });
             if (found) {
                 found.qty = Math.min(found.qty + 1, 99);
             } else {
                 items.push({
-                    id: product.id,
+                    id: pid,
                     name: product.name,
                     price: product.price,
                     img: product.img || '',
@@ -40,17 +43,19 @@
         },
         setQty: function (id, qty) {
             const items = read();
-            const it = items.find(function (i) { return i.id === id; });
+            const nid = normId(id);
+            const it = items.find(function (i) { return normId(i.id) === nid; });
             if (!it) return;
             if (qty <= 0) {
-                window.GigaCart.remove(id);
+                write(items.filter(function (i) { return normId(i.id) !== nid; }));
                 return;
             }
             it.qty = Math.min(qty, 99);
             write(items);
         },
         remove: function (id) {
-            write(read().filter(function (i) { return i.id !== id; }));
+            const nid = normId(id);
+            write(read().filter(function (i) { return normId(i.id) !== nid; }));
         },
         clear: function () { write([]); },
         count: function () {
