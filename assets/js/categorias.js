@@ -165,7 +165,7 @@
         '      <p class="cm-sub">' + GROUPS.length + ' secciones · ' + TOTAL + ' categorías</p>' +
         '    </div>' +
         '    <div class="cm-switch" id="cmSwitch" role="group" aria-label="Cambiar vista"></div>' +
-        '    <button type="button" class="cm-close" id="cmClose" aria-label="Cerrar categorías">' +
+        '    <button type="button" class="cm-close" id="catModalClose" aria-label="Cerrar categorías">' +
         '      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
         '    </button>' +
         '  </div>' +
@@ -205,7 +205,7 @@
         RENDER[layout](body);
         overlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
-        document.getElementById('cmClose').focus();
+        document.getElementById('catModalClose').focus();
     }
 
     function closeCat() {
@@ -233,7 +233,11 @@
         setLayout(b.dataset.v);
     });
 
-    document.getElementById('cmClose').addEventListener('click', closeCat);
+    document.getElementById('catModalClose').addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCat();
+    });
     overlay.addEventListener('click', function (e) {
         if (e.target === overlay) closeCat();
     });
