@@ -4,7 +4,7 @@
     var GRID_ID = 'gh-transition-grid';
     var STYLE_ID = 'gh-transition-style';
     var SQ = 'gh-grid-square';
-    var GRID_BG = '#2A1B4D';
+    var GRID_BG = '#ffffff';
     var TRANSITION = 280;
     var TOTAL = 380;
     var HOLD = 260;
@@ -14,7 +14,10 @@
         if (window.GH_TRANSITION_BG) return window.GH_TRANSITION_BG;
         var dark = false;
         try { dark = document.documentElement.classList.contains('dark'); } catch (e) {}
-        return dark ? '#3D2A6B' : '#F8F8FA';
+        var v = '';
+        try { v = (getComputedStyle(document.documentElement).getPropertyValue('--gh-bg') || '').trim(); } catch (e2) {}
+        if (v) return v;
+        return dark ? '#000000' : '#ffffff';
     }
 
     var grid = null;

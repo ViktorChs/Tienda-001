@@ -451,13 +451,13 @@ html.dark * { scrollbar-color: var(--gh-surface-3) transparent; }
    ============================================================ */
 html.gh-booting,
 html.gh-booting body { overflow: hidden !important; }
-html.gh-booting { background: #f4f5f7; }
-html.gh-booting.dark { background: #070510; }
+html.gh-booting { background: var(--gh-bg, #ffffff); }
+html.gh-booting.dark { background: var(--gh-bg, #000000); }
 html.gh-booting body {
-    background-color: #f4f5f7 !important;
+    background-color: var(--gh-bg, #ffffff) !important;
     background-image: none !important;
 }
-html.gh-booting.dark body { background-color: #070510 !important; }
+html.gh-booting.dark body { background-color: var(--gh-bg, #000000) !important; }
 html.gh-booting body > * { visibility: hidden !important; }
 html.gh-booting body > #gh-store-gate,
 html.gh-booting body > #gh-boot-error,
@@ -471,12 +471,12 @@ html.gh-booting > #gh-boot-error { visibility: visible !important; }
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: #f4f5f7;
+    background: var(--gh-bg, #ffffff);
     color: #111827;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     text-align: center;
 }
-html.dark #gh-boot-error { background: #070510; color: #f3f4f6; }
+html.dark #gh-boot-error { background: var(--gh-bg, #000000); color: #f3f4f6; }
 html.gh-boot-failed #gh-boot-error { display: flex; }
 .gh-boot-error-in {
     width: 100%;

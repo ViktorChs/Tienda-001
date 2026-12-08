@@ -167,7 +167,8 @@
     root.classList.toggle('fx-noglow', fx.glow === false);
     root.classList.add('fx-force-motion');
 
-    window.GH_TRANSITION_BG = hex6(fx.transitionColor, '');
+    var tc = String(fx.transitionColor || '').trim();
+    window.GH_TRANSITION_BG = (tc && tc !== 'auto') ? (hex6(tc, '') || '') : '';
     window.GH_TRANSITION_ENABLED = fx.transition !== false;
   }
 
