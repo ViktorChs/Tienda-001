@@ -4,8 +4,8 @@
    ============================================================ */
 
 html.dark {
-    --gh-bg: rgb(7, 5, 16);
-    --gh-surface:  rgb(7, 5, 16);
+    --gh-bg: #000000;
+    --gh-surface: #111111;
     --gh-surface-2: rgb(23, 26, 33);
     --gh-surface-3: #262b36;
     --gh-border: #2a2f3a;
@@ -155,12 +155,12 @@ html.dark .btt {
 }
 
 html.dark .faq-card {
-    background: var(--gh-card-bg, rgb(7, 5, 16)) !important;
+    background: var(--gh-card-bg, #111111) !important;
     border-color: color-mix(in srgb, var(--gh-text) 12%, var(--gh-bg)) !important;
     color: var(--gh-text) !important;
 }
 
-html.dark .product-card { background: var(--gh-card-bg, rgb(7, 5, 16)) !important; }
+html.dark .product-card { background: var(--gh-card-bg, #111111) !important; }
 
 html.dark .category-card {
     background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-surface, #141422)) !important;
@@ -343,7 +343,7 @@ html.dark .cr-empty p { color: var(--gh-text-2) !important; }
 html.dark .cr-empty small { color: var(--gh-text-3) !important; }
 html.dark .cf-sheet-btn { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 14%, transparent) !important; border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important; color: var(--gh-brand-light, #c4b5fd) !important; }
 html.dark .cf {
-    background: var(--gh-surface, rgb(7, 5, 16)) !important;
+    background: var(--gh-surface, #111111) !important;
     border-color: var(--gh-border) !important;
 }
 
@@ -451,13 +451,13 @@ html.dark * { scrollbar-color: var(--gh-surface-3) transparent; }
    ============================================================ */
 html.gh-booting,
 html.gh-booting body { overflow: hidden !important; }
-html.gh-booting { background: var(--gh-bg, #ffffff); }
-html.gh-booting.dark { background: var(--gh-bg, #000000); }
+html.gh-booting { background: #ffffff; }
+html.gh-booting.dark { background: #000000; }
 html.gh-booting body {
-    background-color: var(--gh-bg, #ffffff) !important;
+    background-color: #ffffff !important;
     background-image: none !important;
 }
-html.gh-booting.dark body { background-color: var(--gh-bg, #000000) !important; }
+html.gh-booting.dark body { background-color: #000000 !important; }
 html.gh-booting body > * { visibility: hidden !important; }
 html.gh-booting body > #gh-store-gate,
 html.gh-booting body > #gh-boot-error,
@@ -471,12 +471,12 @@ html.gh-booting > #gh-boot-error { visibility: visible !important; }
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: var(--gh-bg, #ffffff);
+    background: #ffffff;
     color: #111827;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     text-align: center;
 }
-html.dark #gh-boot-error { background: var(--gh-bg, #000000); color: #f3f4f6; }
+html.dark #gh-boot-error { background: #000000; color: #f3f4f6; }
 html.gh-boot-failed #gh-boot-error { display: flex; }
 .gh-boot-error-in {
     width: 100%;

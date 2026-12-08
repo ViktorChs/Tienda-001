@@ -64,14 +64,14 @@
         ';--gh-surface:' + v('surface', '#f9fafb') +
         ';--gh-card-bg:' + bg('cardBg', '#ffffff') +
         ';--gh-text:' + v('text', '#111827') + ';}',
-      'html.dark{--gh-bg:' + v('darkBg', '#0b0b12') +
-        ';--gh-surface:' + v('darkSurface', '#141422') +
+      'html.dark{--gh-bg:' + v('darkBg', '#000000') +
+        ';--gh-surface:' + v('darkSurface', '#111111') +
         ';--gh-surface-2:' + v('darkSurface2', '#171a21') +
-        ';--gh-card-bg:' + bg('cardBgDark', '#070510') +
+        ';--gh-card-bg:' + bg('cardBgDark', '#111111') +
         ';--gh-text:' + v('darkText', '#e5e7eb') +
         ';--gh-cat-color:' + hex6(c.catColorDark, hex6(c.catColor, '#a78bfa')) +
-        ';--gh-footer-from:' + hex6(c.footerDarkFrom, '#0a0714') +
-        ';--gh-footer-to:' + hex6(c.footerDarkTo, '#0f0a1e') +
+        ';--gh-footer-from:' + hex6(c.footerDarkFrom, '#0a0a0a') +
+        ';--gh-footer-to:' + hex6(c.footerDarkTo, '#111111') +
         ';--gh-footer-border:' + hex6(c.footerDarkBorder, '#2a2f3a') +
         ';--gh-footer-divider:' + hex6(c.footerDarkDivider, '#3a2c6b') + ';}',
       'body{background-color:var(--gh-bg)!important;color:var(--gh-text)!important}',

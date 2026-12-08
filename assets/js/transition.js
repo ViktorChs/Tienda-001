@@ -14,9 +14,12 @@
         if (window.GH_TRANSITION_BG) return window.GH_TRANSITION_BG;
         var dark = false;
         try { dark = document.documentElement.classList.contains('dark'); } catch (e) {}
-        var v = '';
-        try { v = (getComputedStyle(document.documentElement).getPropertyValue('--gh-bg') || '').trim(); } catch (e2) {}
-        if (v) return v;
+        var themed = !!document.getElementById('gh-theme');
+        if (themed) {
+            var v = '';
+            try { v = (getComputedStyle(document.documentElement).getPropertyValue('--gh-bg') || '').trim(); } catch (e2) {}
+            if (v) return v;
+        }
         return dark ? '#000000' : '#ffffff';
     }
 
