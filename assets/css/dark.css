@@ -414,10 +414,10 @@ html.dark .cm-close:hover { background: var(--gh-surface-3) !important; border-c
 html.dark .cm-chip { background: transparent !important; border-color: var(--gh-border) !important; color: var(--gh-text-2) !important; }
 html.dark .cm-chip:hover { background: var(--gh-cat-color) !important; border-color: var(--gh-cat-color) !important; color: var(--gh-cat-on) !important; }
 html.dark .cm-chip-all { background: var(--gh-cat-color) !important; border-color: var(--gh-cat-color) !important; color: var(--gh-cat-on) !important; }
-html.dark .cm-sec { background: var(--gh-surface-2) !important; border-color: var(--gh-border) !important; }
+html.dark .cm-sec { background: color-mix(in srgb, var(--gh-brand, #7c3aed) 12%, var(--gh-surface, #141422)) !important; border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 26%, var(--gh-bg, #0b0b12)) !important; }
 html.dark .cm-sec:hover {
-    background: var(--gh-surface-3) !important;
-    border-color: var(--gh-cat-soft) !important;
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 20%, var(--gh-surface, #141422)) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 42%, var(--gh-bg, #0b0b12)) !important;
     box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-cat-color) 28%, transparent) !important;
 }
 html.dark .cm-sec-ico svg,
