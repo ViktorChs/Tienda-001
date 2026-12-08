@@ -3403,7 +3403,7 @@
             /* Re-lee el DOM tras la hidratacion dinamica (evento gh:ready). */
             function refreshData() {
                 data = buildData();
-                absMin = data.length ? Math.floor(Math.min.apply(null, data.map(d => d.price))) : 0;
+                absMin = 0;
                 absMax = data.length ? Math.ceil(Math.max.apply(null, data.map(d => d.price))) : 0;
                 if (absMax < absMin) absMax = absMin;
                 [loRange, hiRange].forEach(r => { r.min = absMin; r.max = absMax; r.step = '1'; });
