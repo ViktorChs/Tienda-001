@@ -70,7 +70,7 @@ html.dark .bg-white\/85,
 html.dark .bg-white\/90,
 html.dark .bg-white\/95 { background-color: var(--gh-surface) !important; }
 
-html.dark .bg-gray-50 { background-color: rgb(23, 26, 33) !important; }
+html.dark .bg-gray-50 { background-color: var(--gh-surface-2, #171a21) !important; }
 html.dark .bg-gray-100 { background-color: var(--gh-surface-2) !important; }
 html.dark .bg-gray-200,
 html.dark .bg-gray-200\/60 { background-color: var(--gh-surface-3) !important; }
@@ -92,15 +92,15 @@ html.dark .text-gray-500 { color: var(--gh-text-3) !important; }
 html.dark .text-gray-400 { color: #6f7787 !important; }
 
 html.dark .text-purple-700,
-html.dark .text-purple-600 { color: var(--gh-purple) !important; }
-html.dark .text-purple-500 { color: var(--gh-purple) !important; }
-html.dark .text-purple-400 { color: var(--gh-purple-2) !important; }
-html.dark .hover\:text-purple-600:hover { color: var(--gh-purple-2) !important; }
+html.dark .text-purple-600 { color: var(--gh-brand-light, var(--gh-purple)) !important; }
+html.dark .text-purple-500 { color: var(--gh-brand-light, var(--gh-purple)) !important; }
+html.dark .text-purple-400 { color: var(--gh-brand-light, var(--gh-purple-2)) !important; }
+html.dark .hover\:text-purple-600:hover { color: var(--gh-brand-light, var(--gh-purple-2)) !important; }
 
 html.dark .border-gray-100,
 html.dark .border-gray-200,
 html.dark .border-gray-200\/40 { border-color: var(--gh-border) !important; }
-html.dark .border-purple-100 { border-color: #3a2c6b !important; }
+html.dark .border-purple-100 { border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important; }
 html.dark .border-white\/90 { border-color: var(--gh-border) !important; }
 html.dark .divide-gray-100 > * + *,
 html.dark .divide-gray-200 > * + * { border-color: var(--gh-border) !important; }
@@ -133,7 +133,6 @@ html.dark .category-card,
 html.dark .product-card,
 html.dark .nav-dd-panel,
 html.dark .nav-dd-cats,
-html.dark .faq-card,
 html.dark .md-panel,
 html.dark .cd-panel,
 html.dark .pm-modal,
@@ -150,22 +149,32 @@ html.dark .pick-panel,
 html.dark .pick-card,
 html.dark .info-card,
 html.dark .btt {
-    background: rgb(7, 5, 16) !important;
+    background: var(--gh-surface, #141422) !important;
     border-color: var(--gh-border) !important;
+    color: var(--gh-text) !important;
+}
+
+html.dark .faq-card {
+    background: var(--gh-card-bg, rgb(7, 5, 16)) !important;
+    border-color: color-mix(in srgb, var(--gh-text) 12%, var(--gh-bg)) !important;
     color: var(--gh-text) !important;
 }
 
 html.dark .product-card { background: var(--gh-card-bg, rgb(7, 5, 16)) !important; }
 
+html.dark .category-card {
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-surface, #141422)) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #0b0b12)) !important;
+}
 html.dark .product-card:hover,
 html.dark .category-card:hover,
 html.dark .pick-card:hover { border-color: rgba(167, 139, 250, 0.55) !important; }
 
 html.dark .nav-dd-cat:hover:not(.is-active),
 html.dark .nav-item:hover,
-html.dark .md-links a:hover { background: var(--gh-purple-soft) !important; color: var(--gh-purple-2) !important; }
+html.dark .md-links a:hover { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 16%, transparent) !important; color: var(--gh-brand-light, #c4b5fd) !important; }
 html.dark .nav-dd-cat.is-active,
-html.dark .nav-item.is-active { background: var(--gh-purple-soft-2) !important; }
+html.dark .nav-item.is-active { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 24%, transparent) !important; }
 
 /* Texto dentro de componentes */
 html.dark .product-name,
@@ -200,8 +209,9 @@ html.dark .cr-count,
 html.dark .combo-specs li,
 html.dark .combo-cpu-line2,
 html.dark .cm-cpu2,
-html.dark .cf-reset,
-html.dark .faq-answer { color: var(--gh-text-3) !important; }
+html.dark .cf-reset { color: var(--gh-text-3) !important; }
+
+html.dark .faq-answer { color: color-mix(in srgb, var(--gh-text) 68%, var(--gh-bg)) !important; }
 
 /* Botones de cierre / iconos */
 html.dark .md-close,
@@ -285,6 +295,16 @@ html.dark .app-tabs {
 html.dark .app-tab { color: var(--gh-text-3) !important; }
 html.dark .app-tab.is-active { color: var(--gh-purple-2) !important; background: var(--gh-purple-soft-2) !important; }
 
+/* Boton agregar al carrito (cards): usa color de tema */
+.gh-add-btn {
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff)) !important;
+    color: var(--gh-brand, #7c3aed) !important;
+}
+.gh-add-btn:hover {
+    background: var(--gh-brand, #7c3aed) !important;
+    color: #fff !important;
+}
+
 /* Logo del hero: brillo blanco para contrastar del fondo oscuro */
 html.dark .hero-logo-img {
     filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 42px rgba(255, 255, 255, 0.55)) !important;
@@ -304,14 +324,27 @@ html.dark .cr {
 }
 html.dark .cr-head { border-bottom-color: var(--gh-border) !important; }
 html.dark .cr-count {
-    background: var(--gh-purple-soft) !important;
-    border-color: #3a2c6b !important;
-    color: var(--gh-purple-2) !important;
+    background: color-mix(in srgb, var(--gh-brand, #a78bfa) 14%, transparent) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important;
+    color: var(--gh-brand-light, #c4b5fd) !important;
 }
 html.dark .cr-search svg { color: var(--gh-text-3) !important; }
+html.dark .cr-search input {
+    background: var(--gh-surface-2, #171a21) !important;
+    border-color: var(--gh-border) !important;
+    color: var(--gh-text) !important;
+}
+html.dark .cr-search input:focus {
+    border-color: var(--gh-brand, #a855f7) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 18%, transparent) !important;
+}
 html.dark .cr-empty p { color: var(--gh-text-2) !important; }
 html.dark .cr-empty small { color: var(--gh-text-3) !important; }
-html.dark .cf-sheet-btn { background: var(--gh-purple-soft) !important; border-color: #3a2c6b !important; color: var(--gh-purple-2) !important; }
+html.dark .cf-sheet-btn { background: color-mix(in srgb, var(--gh-brand, #a78bfa) 14%, transparent) !important; border-color: color-mix(in srgb, var(--gh-brand, #a78bfa) 28%, transparent) !important; color: var(--gh-brand-light, #c4b5fd) !important; }
+html.dark .cf {
+    background: var(--gh-surface, rgb(7, 5, 16)) !important;
+    border-color: var(--gh-border) !important;
+}
 
 /* Modal de producto: refinado para modo oscuro */
 html.dark .pm-media { background: var(--gh-surface-3) !important; }
@@ -357,10 +390,10 @@ html.dark footer {
 html.dark footer .border-t { border-color: var(--gh-footer-divider, #3a2c6b) !important; }
 
 /* ---------- Modal de categorias (categorias.js inyecta su propio <style>) ---------- */
-html.dark .cm-overlay { background: rgba(7, 5, 16, 0.82) !important; }
+html.dark .cm-overlay { background: color-mix(in srgb, var(--gh-bg, #0b0b12) 82%, transparent) !important; }
 html.dark .cm-modal {
-    background: #0f0a1e !important;
-    border-color: var(--gh-border) !important;
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 8%, var(--gh-surface, #141422)) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 28%, var(--gh-bg, #0b0b12)) !important;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6) !important;
 }
 html.dark .cm-head { border-bottom-color: var(--gh-border) !important; }

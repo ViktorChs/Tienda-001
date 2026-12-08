@@ -15,7 +15,7 @@
 <script src="assets/js/sb.js?v=20261103"></script>
     <script src="assets/js/store-gate.js?v=20261203"></script>
 <script src="assets/js/data.js?v=20261203"></script>
-    <link rel="stylesheet" href="assets/css/dark.css?v=20261203">
+    <link rel="stylesheet" href="assets/css/dark.css?v=20261207">
     <link rel="stylesheet" href="assets/css/glow-cards.css?v=20261135">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -403,7 +403,7 @@
             .cd-checkout:hover { background: #6d28d9; }
         }
 
-        /* ===== Back to top ===== */
+                /* ===== Back to top ===== */
         .btt {
             position: fixed;
             right: 22px;
@@ -413,13 +413,13 @@
             height: 46px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            background: linear-gradient(135deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent);
             opacity: 0;
             transform: translateY(16px);
             pointer-events: none;
@@ -854,7 +854,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .pm-close:hover { background: #ffffff; color: #111827; }
-            .pm-buy:hover { box-shadow: 0 14px 28px rgba(124, 58, 237, 0.4); }
+            .pm-buy:hover { box-shadow: 0 14px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent); }
             .pm-share:hover { background: #ede9fe; }
             .pm-fav:hover { border-color: #ddd6fe; color: #7c3aed; }
             .pm-acc-head:hover { color: #6d28d9; }
@@ -1288,7 +1288,7 @@
             .cd-checkout:hover { background: #6d28d9; }
         }
 
-        /* ===== Back to top ===== */
+                /* ===== Back to top ===== */
         .btt {
             position: fixed;
             right: 22px;
@@ -1298,13 +1298,13 @@
             height: 46px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            background: linear-gradient(135deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent);
             opacity: 0;
             transform: translateY(16px);
             pointer-events: none;
@@ -1739,7 +1739,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .pm-close:hover { background: #ffffff; color: #111827; }
-            .pm-buy:hover { box-shadow: 0 14px 28px rgba(124, 58, 237, 0.4); }
+            .pm-buy:hover { box-shadow: 0 14px 28px color-mix(in srgb, var(--gh-brand, #7c3aed) 40%, transparent); }
             .pm-share:hover { background: #ede9fe; }
             .pm-fav:hover { border-color: #ddd6fe; color: #7c3aed; }
             .pm-acc-head:hover { color: #6d28d9; }
@@ -1900,13 +1900,13 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: var(--gh-surface, #ffffff);
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 0.9rem;
             padding: 9px 11px;
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cf-input:focus-within { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cf-input:focus-within { border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cf-input span { font-size: 13px; font-weight: 700; color: #9ca3af; }
         .cf-input input {
             width: 100%;
@@ -1915,7 +1915,7 @@
             outline: none;
             font-size: 13.5px;
             font-weight: 600;
-            color: #111827;
+            color: var(--gh-text, #111827);
             font-family: inherit;
             background: none;
             -moz-appearance: textfield;
@@ -1932,7 +1932,7 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: #e5e7eb;
+            background: color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 999px;
         }
         .cf-range-fill {
@@ -1940,7 +1940,7 @@
             height: 100%;
             left: 0;
             width: 100%;
-            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            background: linear-gradient(90deg, var(--gh-brand, #7c3aed), var(--gh-accent, #a855f7));
             border-radius: 999px;
         }
         .cf-range input[type="range"] {
@@ -1955,15 +1955,17 @@
             -webkit-appearance: none;
             appearance: none;
         }
+        .cf-range input[type="range"]#cfLo { z-index: 3; }
+        .cf-range input[type="range"]#cfHi { z-index: 4; }
         .cf-range input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             pointer-events: auto;
             width: 20px;
             height: 20px;
             border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid #7c3aed;
-            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+            background: var(--gh-bg, #ffffff);
+            border: 3px solid var(--gh-brand, #7c3aed);
+            box-shadow: 0 2px 8px color-mix(in srgb, var(--gh-brand, #7c3aed) 35%, transparent);
             cursor: grab;
             transition: transform 120ms var(--pm-ease-out);
         }
@@ -1973,9 +1975,9 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid #7c3aed;
-            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+            background: var(--gh-bg, #ffffff);
+            border: 3px solid var(--gh-brand, #7c3aed);
+            box-shadow: 0 2px 8px color-mix(in srgb, var(--gh-brand, #7c3aed) 35%, transparent);
             cursor: grab;
         }
         .cr {
@@ -2002,9 +2004,9 @@
         .cr-count {
             font-size: 11.5px;
             font-weight: 700;
-            color: #7c3aed;
-            background: #f5f3ff;
-            border: 1px solid #ede9fe;
+            color: var(--gh-brand, #7c3aed);
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff));
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #ffffff));
             padding: 4px 12px;
             border-radius: 999px;
             white-space: nowrap;
@@ -2015,16 +2017,16 @@
             width: 100%;
             box-sizing: border-box;
             padding: 11px 16px 11px 41px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, var(--gh-bg, #ffffff));
             border-radius: 999px;
             font-size: 13.5px;
             font-weight: 500;
             font-family: inherit;
-            color: #111827;
-            background: #ffffff;
+            color: var(--gh-text, #111827);
+            background: var(--gh-surface, #ffffff);
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cr-search input:focus { outline: none; border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cr-search input:focus { outline: none; border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cr-search input::placeholder { color: #9ca3af; }
         .cr-break { display: none; }
         @media (max-width: 1023.98px) {
@@ -2038,13 +2040,13 @@
             gap: 7px;
             flex-shrink: 0;
             padding: 10px 15px;
-            border: 1px solid #ddd6fe;
-            background: #faf5ff;
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #ffffff));
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 8%, var(--gh-bg, #ffffff));
             border-radius: 999px;
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
-            color: #6d28d9;
+            color: var(--gh-brand, #6d28d9);
             cursor: pointer;
             transition: background-color 140ms ease, transform 140ms var(--pm-ease-out);
         }
@@ -2221,8 +2223,8 @@
             text-decoration: none;
             transition: background-color 140ms ease, color 140ms ease;
         }
-        .md-links a:hover { background: #f5f3ff; color: #7c3aed; }
-        .md-links a:active { background: #ede9fe; }
+        .md-links a:hover { background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-bg, #ffffff)); color: var(--gh-brand, #7c3aed); }
+        .md-links a:active { background: color-mix(in srgb, var(--gh-brand, #7c3aed) 16%, var(--gh-bg, #ffffff)); }
     </style>
     <style>
         /* ===== Boton de categoria (filtros) ===== */
@@ -3391,9 +3393,10 @@
             /* Re-lee el DOM tras la hidratacion dinamica (evento gh:ready). */
             function refreshData() {
                 data = buildData();
-                absMin = data.length ? Math.min.apply(null, data.map(d => d.price)) : 0;
-                absMax = data.length ? Math.max.apply(null, data.map(d => d.price)) : 0;
-                [loRange, hiRange].forEach(r => { r.min = absMin; r.max = absMax; });
+                absMin = data.length ? Math.floor(Math.min.apply(null, data.map(d => d.price))) : 0;
+                absMax = data.length ? Math.ceil(Math.max.apply(null, data.map(d => d.price))) : 0;
+                if (absMax < absMin) absMax = absMin;
+                [loRange, hiRange].forEach(r => { r.min = absMin; r.max = absMax; r.step = '1'; });
                 state.min = absMin;
                 state.max = absMax;
                 SUB_SET = new Set(data.map(d => d.subcat).filter(Boolean));
@@ -3402,6 +3405,7 @@
                 if (!data.length) { state.cat = ''; state.subcat = ''; state.subcats = null; state.section = ''; refreshCatLabel(); }
                 minInp.placeholder = String(absMin);
                 maxInp.placeholder = String(absMax);
+                loRange.disabled = hiRange.disabled = (absMin === absMax);
                 syncRangeUI();
                 apply();
             }
@@ -3470,12 +3474,14 @@
 
             loRange.addEventListener('input', () => {
                 state.min = Math.min(parseInt(loRange.value, 10), state.max);
+                if (parseInt(loRange.value, 10) > state.max) loRange.value = state.max;
                 resetPage();
                 syncRangeUI();
                 apply();
             });
             hiRange.addEventListener('input', () => {
                 state.max = Math.max(parseInt(hiRange.value, 10), state.min);
+                if (parseInt(hiRange.value, 10) < state.min) hiRange.value = state.min;
                 resetPage();
                 syncRangeUI();
                 apply();
@@ -3507,7 +3513,7 @@
                 cr.scrollIntoView({ behavior: auto ? 'auto' : 'smooth', block: 'start' });
             }
 
-            /* Aplica categoria/subcategoria sin recargar (la usa categorias.js?v=20261136).
+            /* Aplica categoria/subcategoria sin recargar (la usa categorias.js?v=20261207).
                name: string (bucket o subcategoria) o {section, items} (boton "Todos"). */
             function applyCatFromName(name) {
                 if (name && typeof name === 'object') {
@@ -3611,7 +3617,7 @@
             });
         })();
     </script>
-    <script src="assets/js/categorias.js?v=20261136"></script>
+    <script src="assets/js/categorias.js?v=20261207"></script>
     <script>
         (function () {
             var menu = document.getElementById('navMenu');
@@ -3663,6 +3669,6 @@
     <script src="assets/js/bottomnav.js"></script>
     <script src="assets/js/transition.js?v=20261135"></script>
     <!-- Datos dinamicos (Supabase): config/sb/data ya cargados en <head> -->
-    <script src="assets/js/store.js?v=20261203"></script>
+    <script src="assets/js/store.js?v=20261206"></script>
 </body>
 </html>
