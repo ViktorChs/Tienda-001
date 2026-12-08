@@ -217,13 +217,25 @@
     var ok = ov.querySelector('#gh-closed-ok'); if (ok) ok.addEventListener('click', close);
   }
 
-  /* Ajuste de tamaño del logo de la tienda (store.logoScale, %). */
+  /* Ajuste de tamaño del logo (store.logoSize.{mobile,tablet,desktop} o logoScale %). */
   function applyLogoSize(store) {
-    var pct = Number(store && store.logoScale);
-    if (!pct || pct === 100) return;
-    pct = Math.max(30, Math.min(200, pct)) / 100;
-    var els = document.querySelectorAll('.pl-logo, .hero-logo-img, [data-gh-logo]');
-    Array.prototype.forEach.call(els, function (im) { im.style.zoom = pct; });
+    var ls = (store && store.logoSize) || {};
+    var fallback = Number(store && store.logoScale);
+    function norm(v) {
+      var n = Number(v);
+      if (!n && fallback) n = fallback;
+      if (!n) n = 100;
+      return Math.max(30, Math.min(200, n)) / 100;
+    }
+    var m = norm(ls.mobile), t = norm(ls.tablet), d = norm(ls.desktop);
+    var root = document.documentElement;
+    root.style.setProperty('--gh-logo-sm', String(m));
+    root.style.setProperty('--gh-logo-st', String(t));
+    root.style.setProperty('--gh-logo-sd', String(d));
+    /* Compat: logos no-hero sin CSS var */
+    var legacy = (m === t && t === d && m !== 1) ? m : 0;
+    var els = document.querySelectorAll('.pl-logo, [data-gh-logo]');
+    Array.prototype.forEach.call(els, function (im) { im.style.zoom = legacy || ''; });
   }
 
   function applyDecorations(deco) {

@@ -59,19 +59,19 @@
             pointer-events: none;
             z-index: 1;
         }
-        /* Logo del hero: escalable en todos los dispositivos */
+        /* Logo del hero: escalable por vista (admin: store.logoSize) */
         .hero-logo-img {
-            width: clamp(10rem, 46vw, 16rem);
+            width: calc(clamp(10rem, 46vw, 16rem) * var(--gh-logo-sm, 1));
             max-width: 88vw;
             max-height: 72vh;
             height: auto;
             object-fit: contain;
         }
         @media (min-width: 640px) {
-            .hero-logo-img { width: clamp(16rem, 34vw, 22rem); }
+            .hero-logo-img { width: calc(clamp(16rem, 34vw, 22rem) * var(--gh-logo-st, 1)); }
         }
         @media (min-width: 1024px) {
-            .hero-logo-img { width: 50rem; max-width: 88vw; }
+            .hero-logo-img { width: calc(50rem * var(--gh-logo-sd, 1)); max-width: 88vw; }
         }
         /* Destellos morados estáticos en las esquinas del canvas */
         .hero-glow {
@@ -2588,6 +2588,6 @@
         })();
     </script>
     <!-- Datos dinamicos (Supabase): config/sb/data ya cargados en <head> -->
-    <script src="assets/js/store.js?v=20261206"></script>
+    <script src="assets/js/store.js?v=20261208"></script>
 </body>
 </html>

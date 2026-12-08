@@ -2557,6 +2557,9 @@ var VIEW_ICO = {
     d.heroShow = $('#hero_show', mount) ? $('#hero_show', mount).checked : undefined;
     d.catCarousel = $('#cat_carousel_show', mount) ? $('#cat_carousel_show', mount).checked : undefined;
     d.faqShow = $('#home_faq_show', mount) ? $('#home_faq_show', mount).checked : undefined;
+    d.logoSizeM = $('#logo_size_m', mount) ? $('#logo_size_m', mount).value : undefined;
+    d.logoSizeT = $('#logo_size_t', mount) ? $('#logo_size_t', mount).value : undefined;
+    d.logoSizeD = $('#logo_size_d', mount) ? $('#logo_size_d', mount).value : undefined;
     d.faqItems = $all('.faq-admin-item', mount).map(function (row) {
       var q = row.querySelector('[data-faq-q]');
       var a = row.querySelector('[data-faq-a]');
@@ -2582,6 +2585,9 @@ var VIEW_ICO = {
     if (d.heroShow != null && $('#hero_show', mount)) $('#hero_show', mount).checked = d.heroShow;
     if (d.catCarousel != null && $('#cat_carousel_show', mount)) $('#cat_carousel_show', mount).checked = d.catCarousel;
     if (d.faqShow != null && $('#home_faq_show', mount)) $('#home_faq_show', mount).checked = d.faqShow;
+    if (d.logoSizeM != null && $('#logo_size_m', mount)) $('#logo_size_m', mount).value = d.logoSizeM;
+    if (d.logoSizeT != null && $('#logo_size_t', mount)) $('#logo_size_t', mount).value = d.logoSizeT;
+    if (d.logoSizeD != null && $('#logo_size_d', mount)) $('#logo_size_d', mount).value = d.logoSizeD;
     if (Array.isArray(d.faqItems) && $('#faqList', mount)) {
       $('#faqList', mount).innerHTML = d.faqItems.map(function (it, i) {
         return '<div class="faq-admin-item" data-faq-i="' + i + '" style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">' +
@@ -2625,9 +2631,19 @@ var VIEW_ICO = {
       var store = s.store || {}, hero = s.hero || {}, home = s.home || {}, texts = s.texts || {}, sections = s.sections || [];
       var hasStoreLogo = Object.prototype.hasOwnProperty.call(store, 'logo');
       var logo = hasStoreLogo ? (store.logo || '') : (hero.logo || '');
+      var logoSize = store.logoSize || {};
+      var lsM = Number(logoSize.mobile != null ? logoSize.mobile : (store.logoScale || 100)) || 100;
+      var lsT = Number(logoSize.tablet != null ? logoSize.tablet : (store.logoScale || 100)) || 100;
+      var lsD = Number(logoSize.desktop != null ? logoSize.desktop : (store.logoScale || 100)) || 100;
       var cardLogo = '<div class="card"><h3>Logo de la tienda</h3><p class="desc">Se muestra en el encabezado de todas las páginas y en la portada. Sube una imagen o pega una ruta/URL.</p>' +
         fieldHtml({ k: 'logo', l: 'Logo', t: 'image', help: 'PNG, WEBP o SVG con fondo transparente.' }, logo) +
-        '<div class="check" style="margin-top:10px"><input type="checkbox" id="hero_show"' + (hero.showLogo !== false ? ' checked' : '') + '><span>Mostrar el logo en la portada</span></div></div>';
+        '<div class="check" style="margin-top:10px"><input type="checkbox" id="hero_show"' + (hero.showLogo !== false ? ' checked' : '') + '><span>Mostrar el logo en la portada</span></div>' +
+        '<div style="margin-top:14px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Tamaño del logo (%) por vista</label>' +
+        '<div class="row">' +
+          '<div class="field"><label for="logo_size_m">Móvil</label><input type="number" id="logo_size_m" min="30" max="200" step="5" value="' + esc(lsM) + '"></div>' +
+          '<div class="field"><label for="logo_size_t">Tablet</label><input type="number" id="logo_size_t" min="30" max="200" step="5" value="' + esc(lsT) + '"></div>' +
+          '<div class="field"><label for="logo_size_d">Desktop</label><input type="number" id="logo_size_d" min="30" max="200" step="5" value="' + esc(lsD) + '"></div>' +
+        '</div><p class="desc" style="margin:4px 0 0">100 = tamaño normal. Ajusta si el logo se ve muy pequeño o grande en cada dispositivo.</p></div></div>';
       var cardStore = '<div class="card"><h3>Tienda</h3><p class="desc">Datos generales y de contacto.</p><div class="row">' +
         fld('store.name', 'Nombre', store.name) + fld('store.whatsapp', 'WhatsApp (número)', store.whatsapp) +
         fld('store.phone', 'Teléfono', store.phone) + fld('store.email', 'Correo', store.email) +
@@ -2846,6 +2862,11 @@ var VIEW_ICO = {
       out.store.logo = logoInp.value.trim();
       if (!out.store.logo) out.hero.logo = '';
     }
+    out.store.logoSize = {
+      mobile: Math.max(30, Math.min(200, Number($('#logo_size_m').value) || 100)),
+      tablet: Math.max(30, Math.min(200, Number($('#logo_size_t').value) || 100)),
+      desktop: Math.max(30, Math.min(200, Number($('#logo_size_d').value) || 100))
+    };
     (out.sections || []).forEach(function (sec, i) {
       var cb = root.querySelector('[data-visible="' + i + '"]'); var ps = root.querySelector('[data-pos="' + i + '"]');
       if (cb) sec.visible = cb.checked;
