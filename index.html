@@ -1286,9 +1286,7 @@
             <button class="p-2 rounded-full hover:bg-gray-200/60 transition-colors" title="Buscar">
                 <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            <button id="likeBtn" class="p-2 rounded-full hover:bg-gray-200/60 transition-colors" title="Me gusta">
-                <svg id="likeIcon" class="w-5 h-5 text-gray-700 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </button>
+
             <button id="navCart" class="p-2 rounded-full hover:bg-gray-200/60 transition-colors relative" title="Carrito">
                 <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span id="cartCount" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shadow-md" hidden>0</span>
@@ -1590,7 +1588,7 @@
                             </div>
                         </div>
 
-                        <button type="button" class="pm-fav" id="pmFav" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
+                        <button type="button" class="pm-fav" id="pmFav" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos" style="display:none">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         </button>
                     </div>
@@ -1867,21 +1865,7 @@
             });
         }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
 
-        const likeBtn = document.getElementById('likeBtn');
-        const likeIcon = document.getElementById('likeIcon');
-        let isLiked = false;
-        likeBtn.addEventListener('click', () => {
-            isLiked = !isLiked;
-            if (isLiked) {
-                likeIcon.setAttribute('fill', '#9333ea');
-                likeIcon.classList.remove('text-gray-700');
-                likeIcon.classList.add('text-purple-600');
-            } else {
-                likeIcon.setAttribute('fill', 'none');
-                likeIcon.classList.add('text-gray-700');
-                likeIcon.classList.remove('text-purple-600');
-            }
-        });
+
     </script>
 
     <script>
