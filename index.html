@@ -16,7 +16,7 @@
     <script src="assets/js/store-gate.js?v=20261203"></script>
 <script src="assets/js/data.js?v=20261203"></script>
     <script src="assets/js/hero-canvas.js?v=20261104"></script>
-    <link rel="stylesheet" href="assets/css/dark.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/dark.css?v=20261207">
     <link rel="stylesheet" href="assets/css/glow-cards.css?v=20261135">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -122,8 +122,8 @@
             position: relative;
             width: 200px;
             height: 200px;
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(229, 231, 235, 0.8);
+            background: color-mix(in srgb, var(--gh-brand, #7c3aed) 6%, var(--gh-surface, #ffffff));
+            border: 1px solid color-mix(in srgb, var(--gh-brand, #7c3aed) 16%, var(--gh-bg, #fff));
             border-radius: 1.5rem;
             overflow: hidden;
             flex-shrink: 0;
@@ -291,7 +291,7 @@
             position: fixed;
             inset: 0;
             z-index: 65;
-            background: rgba(17, 24, 39, 0.45);
+            background: color-mix(in srgb, var(--gh-text, #111827) 45%, transparent);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             opacity: 0;
@@ -313,7 +313,7 @@
             width: min(300px, 85vw);
             display: flex;
             flex-direction: column;
-            background: #ffffff;
+            background: var(--gh-surface, #ffffff);
             box-shadow: 24px 0 60px rgba(17, 24, 39, 0.22);
             transform: translateX(-100%);
             transition: transform 280ms var(--pm-ease-out);
@@ -622,7 +622,7 @@
             overflow: hidden;
             background: #ffffff;
             border-radius: 1.5rem;
-            box-shadow: 0 25px 60px rgba(17, 24, 39, 0.28);
+            box-shadow: 0 25px 60px color-mix(in srgb, var(--gh-text, #111827) 28%, transparent);
             transform: scale(0.95);
             opacity: 0;
             transform-origin: center;
@@ -2386,7 +2386,7 @@
             menu.querySelectorAll('.md-links a').forEach(a => a.addEventListener('click', shut));
         })();
     </script>
-    <script src="assets/js/categorias.js?v=20261206"></script>
+    <script src="assets/js/categorias.js?v=20261207"></script>
     <script src="assets/js/bottomnav.js"></script>
     <script src="assets/js/transition.js?v=20261135"></script>
     <script>

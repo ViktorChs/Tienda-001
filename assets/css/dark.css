@@ -149,7 +149,7 @@ html.dark .pick-panel,
 html.dark .pick-card,
 html.dark .info-card,
 html.dark .btt {
-    background: rgb(7, 5, 16) !important;
+    background: var(--gh-surface, #141422) !important;
     border-color: var(--gh-border) !important;
     color: var(--gh-text) !important;
 }
@@ -162,6 +162,10 @@ html.dark .faq-card {
 
 html.dark .product-card { background: var(--gh-card-bg, rgb(7, 5, 16)) !important; }
 
+html.dark .category-card {
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, var(--gh-surface, #141422)) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 22%, var(--gh-bg, #0b0b12)) !important;
+}
 html.dark .product-card:hover,
 html.dark .category-card:hover,
 html.dark .pick-card:hover { border-color: rgba(167, 139, 250, 0.55) !important; }
@@ -386,10 +390,10 @@ html.dark footer {
 html.dark footer .border-t { border-color: var(--gh-footer-divider, #3a2c6b) !important; }
 
 /* ---------- Modal de categorias (categorias.js inyecta su propio <style>) ---------- */
-html.dark .cm-overlay { background: rgba(7, 5, 16, 0.82) !important; }
+html.dark .cm-overlay { background: color-mix(in srgb, var(--gh-bg, #0b0b12) 82%, transparent) !important; }
 html.dark .cm-modal {
-    background: #0f0a1e !important;
-    border-color: var(--gh-border) !important;
+    background: color-mix(in srgb, var(--gh-brand, #7c3aed) 8%, var(--gh-surface, #141422)) !important;
+    border-color: color-mix(in srgb, var(--gh-brand, #7c3aed) 28%, var(--gh-bg, #0b0b12)) !important;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6) !important;
 }
 html.dark .cm-head { border-bottom-color: var(--gh-border) !important; }
