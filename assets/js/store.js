@@ -136,6 +136,13 @@
   function hex6(v, d) { return /^#[0-9a-fA-F]{3,8}$/.test(String(v)) ? v : d; }
   function clampNum(v, d, lo, hi) { v = parseFloat(v); if (isNaN(v)) v = d; return Math.min(hi, Math.max(lo, v)); }
 
+  function applyCardRadius(v) {
+    var raw = String(v == null ? '1.5' : v);
+    var map = { 'none': '0px', '0': '0px', '1': '1rem', '1.5': '1.5rem', '2': '2rem' };
+    var radius = map[raw] || '1.5rem';
+    document.documentElement.style.setProperty('--gh-card-radius', radius);
+  }
+
   function applyFx(fx) {
     fx = fx || {};
     var hover = hex6(fx.hover, '#7c3aed');
@@ -717,6 +724,7 @@
     var hasCfg = D.settings && Object.keys(D.settings).length;
     if (hasCfg) {
       setCardStyle(((D.settings.store || {}).productCardStyle) || 'classic');
+      applyCardRadius((D.settings.store || {}).productCardRadius);
       if (window.GHTheme && window.GHTheme.setDefault) {
         window.GHTheme.setDefault(((D.settings.store || {}).defaultTheme) || 'light');
       }

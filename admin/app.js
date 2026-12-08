@@ -3034,6 +3034,8 @@ var VIEW_ICO = {
         '</div></div>';
 
       var cardStyle = ((settings.store || {}).productCardStyle === 'compact') ? 'compact' : 'classic';
+      var cardRadius = String((settings.store || {}).productCardRadius != null ? (settings.store || {}).productCardRadius : '1.5');
+      if (['none','0','1','1.5','2'].indexOf(cardRadius) < 0) cardRadius = '1.5';
       var cardStyleCard = '<div class="card"><h3>Tarjetas de producto</h3>' +
         '<p class="desc">Elige cómo se muestran los productos en la tienda.</p>' +
         '<div class="theme-default-choices" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
@@ -3057,6 +3059,14 @@ var VIEW_ICO = {
             '<span style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="height:7px;width:30%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 22%,transparent)"></span><span style="padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--primary,#7c3aed) 18%,transparent);font-size:8px;font-weight:700;color:var(--primary,#7c3aed)">Comprar</span></span>' +
           '</span>' +
         '</span></button>' +
+        '</div>' +
+        '<div class="field" style="margin-top:14px;max-width:220px"><label for="cardRadiusSel">Borde redondeado</label>' +
+          '<select id="cardRadiusSel">' +
+            '<option value="none"' + (cardRadius === 'none' || cardRadius === '0' ? ' selected' : '') + '>Nada</option>' +
+            '<option value="1"' + (cardRadius === '1' ? ' selected' : '') + '>1</option>' +
+            '<option value="1.5"' + (cardRadius === '1.5' ? ' selected' : '') + '>1.5</option>' +
+            '<option value="2"' + (cardRadius === '2' ? ' selected' : '') + '>2</option>' +
+          '</select>' +
         '</div></div>';
 
       var LIGHT_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'bg', 'surface', 'cardBg', 'text'];
@@ -3274,6 +3284,15 @@ var VIEW_ICO = {
             .then(function () { invalidate(); toast('Estilo de tarjetas guardado', 'ok'); })
             .catch(function (e) { toast(e.message, 'err'); });
         });
+      });
+
+      var cardRadiusSel = $('#cardRadiusSel', mount);
+      if (cardRadiusSel) cardRadiusSel.addEventListener('change', function () {
+        settings.store = settings.store || {};
+        settings.store.productCardRadius = cardRadiusSel.value;
+        SB.upsert('settings', { store_id: sid(), data: settings, updated_at: new Date().toISOString() }, 'store_id')
+          .then(function () { invalidate(); toast('Borde de tarjetas guardado', 'ok'); })
+          .catch(function (e) { toast(e.message, 'err'); });
       });
 
       var saveHoliday = $('#saveHoliday', mount);
