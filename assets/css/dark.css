@@ -288,12 +288,13 @@ html.dark .info-icon { background: var(--gh-purple-soft) !important; color: var(
 
 /* Barra inferior compartida (bottomnav.js) */
 html.dark .app-tabs {
-    background: rgba(20, 23, 29, 0.92) !important;
+    background: color-mix(in srgb, var(--gh-surface, #141422) 92%, transparent) !important;
     border-top-color: var(--gh-border) !important;
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4) !important;
 }
 html.dark .app-tab { color: var(--gh-text-3) !important; }
-html.dark .app-tab.is-active { color: var(--gh-purple-2) !important; background: var(--gh-purple-soft-2) !important; }
+html.dark .app-tab:hover { color: var(--gh-brand-light, var(--gh-purple-2)) !important; background: color-mix(in srgb, var(--gh-brand, #7c3aed) 12%, transparent) !important; }
+html.dark .app-tab.is-active { color: var(--gh-brand-light, var(--gh-purple-2)) !important; background: color-mix(in srgb, var(--gh-brand, #7c3aed) 18%, transparent) !important; }
 
 /* Boton agregar al carrito (cards): usa color de tema */
 .gh-add-btn {
