@@ -2653,6 +2653,10 @@ var VIEW_ICO = {
         '</div><div class="check"><input type="checkbox" id="st_open"' + (store.open !== false ? ' checked' : '') + '><span>Tienda abierta (interruptor general)</span></div>' +
         '<p class="desc" style="margin:4px 0 0">Si lo desmarcas, la tienda se muestra cerrada sin importar el horario.</p>' +
         '<div class="field"><label>Mensaje de tienda cerrada</label><input type="text" id="st_closed" placeholder="Déjalo vacío para usar el mensaje automático" value="' + esc(store.closedMessage || '') + '"></div>' +
+        '<div style="margin-top:14px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Páginas públicas</label>' +
+        '<div class="check"><input type="checkbox" id="st_page_contact"' + (store.showContactPage !== false ? ' checked' : '') + '><span>Habilitar página de Contacto</span></div>' +
+        '<div class="check" style="margin-top:8px"><input type="checkbox" id="st_page_location"' + (store.showLocationPage !== false ? ' checked' : '') + '><span>Habilitar página de Ubicación</span></div>' +
+        '<p class="desc" style="margin:6px 0 0">Si deshabilitas una, se ocultan sus enlaces y la página redirige al inicio.</p></div>' +
         '</div>';
       var cardSchedule = '<div class="card"><h3>Horario de atención</h3>' +
         '<p class="desc">Define los días y horas en que se aceptan pedidos. Fuera de este horario la tienda aparece <strong>cerrada</strong> y no se pueden enviar pedidos. Marca «cerrado» en los días sin atención.</p>' +
@@ -2842,6 +2846,8 @@ var VIEW_ICO = {
     });
     out.store.open = $('#st_open').checked;
     out.store.closedMessage = $('#st_closed').value.trim();
+    out.store.showContactPage = $('#st_page_contact') ? $('#st_page_contact').checked : true;
+    out.store.showLocationPage = $('#st_page_location') ? $('#st_page_location').checked : true;
     out.store.schedule = readSchedule(root);
     out.store.paymentMethods = $('#payMethods').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     out.store.messageTemplate = $('#msgTpl').value;

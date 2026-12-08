@@ -702,6 +702,21 @@
     });
   }
 
+  function applyPageAccess(store) {
+    store = store || {};
+    var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (file === 'contacto.html' && store.showContactPage === false) { location.replace('index.html'); return; }
+    if (file === 'ubicacion.html' && store.showLocationPage === false) { location.replace('index.html'); return; }
+    function toggleHref(href, show) {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+        var h = (a.getAttribute('href') || '').toLowerCase().split('#')[0].split('?')[0];
+        if (h === href) a.style.display = show ? '' : 'none';
+      });
+    }
+    toggleHref('contacto.html', store.showContactPage !== false);
+    toggleHref('ubicacion.html', store.showLocationPage !== false);
+  }
+
   function hideEmptySections() {
     var combosSec = document.getElementById('combos');
     if (combosSec) combosSec.style.display = 'none';
@@ -729,7 +744,7 @@
       if (window.GHTheme && window.GHTheme.setDefault) {
         window.GHTheme.setDefault(((D.settings.store || {}).defaultTheme) || 'light');
       }
-      applyTheme(D.settings, D.themes || []); hydrateTexts(D.settings); applyClosedBanner(D.settings.store); applyLogoSize(D.settings.store);
+      applyTheme(D.settings, D.themes || []); hydrateTexts(D.settings); applyClosedBanner(D.settings.store); applyLogoSize(D.settings.store); applyPageAccess(D.settings.store || {});
     }
 
     var products = D.products || [];
