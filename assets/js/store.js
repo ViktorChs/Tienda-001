@@ -426,7 +426,7 @@
     card.style.display = p.hidden ? 'none' : '';
   }
 
-  var CARD_TPL =
+  var CARD_TPL_CLASSIC =
     '<div class="product-card p-3 sm:p-5 flex flex-col justify-between relative group">' +
       '<div class="relative z-10">' +
         '<div class="w-full h-32 sm:h-44 bg-gray-50 rounded-2xl flex items-center justify-center mb-4 overflow-hidden relative">' +
@@ -443,6 +443,33 @@
         '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
       '</button>' +
     '</div>';
+
+  var CARD_TPL_COMPACT =
+    '<div class="product-card product-card--compact p-3 sm:p-5 flex flex-col relative group">' +
+      '<div class="relative z-10">' +
+        '<h4 class="product-name mb-1"></h4>' +
+        '<p class="product-sub mb-3"></p>' +
+        '<div class="w-full h-32 sm:h-44 bg-gray-50 rounded-2xl flex items-center justify-center mb-3 overflow-hidden relative">' +
+          '<img src="" alt="" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">' +
+          '<span class="absolute top-2 left-2 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow" style="display:none"></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="relative z-10 flex items-center justify-between gap-2 mt-auto pt-3 border-t border-gray-100">' +
+        '<span class="text-gray-900 font-extrabold text-base"></span>' +
+        '<button class="gh-add-btn gh-add-btn--label inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer shrink-0" title="Agregar al carrito" aria-label="Agregar al carrito">' +
+          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
+          '<span>Comprar</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+
+  var CARD_TPL = CARD_TPL_CLASSIC;
+  var CARD_STYLE = 'classic';
+
+  function setCardStyle(style) {
+    CARD_STYLE = style === 'compact' ? 'compact' : 'classic';
+    CARD_TPL = CARD_STYLE === 'compact' ? CARD_TPL_COMPACT : CARD_TPL_CLASSIC;
+  }
 
   function renderGrid(grid, products) {
     if (!grid) return;
@@ -689,6 +716,7 @@
     }
     var hasCfg = D.settings && Object.keys(D.settings).length;
     if (hasCfg) {
+      setCardStyle(((D.settings.store || {}).productCardStyle) || 'classic');
       if (window.GHTheme && window.GHTheme.setDefault) {
         window.GHTheme.setDefault(((D.settings.store || {}).defaultTheme) || 'light');
       }

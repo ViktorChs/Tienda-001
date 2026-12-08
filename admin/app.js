@@ -3033,6 +3033,32 @@ var VIEW_ICO = {
         '<span><strong>Oscuro</strong><em>Fondo oscuro por defecto</em></span></button>' +
         '</div></div>';
 
+      var cardStyle = ((settings.store || {}).productCardStyle === 'compact') ? 'compact' : 'classic';
+      var cardStyleCard = '<div class="card"><h3>Tarjetas de producto</h3>' +
+        '<p class="desc">Elige cómo se muestran los productos en la tienda.</p>' +
+        '<div class="theme-default-choices" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
+        '<button type="button" class="theme-default-btn' + (cardStyle === 'classic' ? ' active' : '') + '" data-card-style="classic" aria-pressed="' + (cardStyle === 'classic') + '" style="align-items:flex-start">' +
+        '<span style="display:flex;flex-direction:column;gap:6px;width:100%">' +
+          '<strong>Clásica</strong><em style="margin-bottom:4px">Imagen arriba, nombre y precio abajo</em>' +
+          '<span aria-hidden="true" style="display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface)">' +
+            '<span style="height:46px;border-radius:8px;background:color-mix(in srgb,var(--primary,#7c3aed) 10%,var(--bg,#fff))"></span>' +
+            '<span style="height:6px;width:70%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 18%,transparent)"></span>' +
+            '<span style="height:5px;width:45%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 10%,transparent)"></span>' +
+            '<span style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="height:7px;width:32%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 22%,transparent)"></span><span style="width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--primary,#7c3aed) 18%,transparent)"></span></span>' +
+          '</span>' +
+        '</span></button>' +
+        '<button type="button" class="theme-default-btn' + (cardStyle === 'compact' ? ' active' : '') + '" data-card-style="compact" aria-pressed="' + (cardStyle === 'compact') + '" style="align-items:flex-start">' +
+        '<span style="display:flex;flex-direction:column;gap:6px;width:100%">' +
+          '<strong>Detalle</strong><em style="margin-bottom:4px">Nombre arriba, imagen y botón “Comprar”</em>' +
+          '<span aria-hidden="true" style="display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface)">' +
+            '<span style="height:6px;width:72%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 18%,transparent)"></span>' +
+            '<span style="height:5px;width:44%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 10%,transparent)"></span>' +
+            '<span style="height:46px;border-radius:8px;background:color-mix(in srgb,var(--primary,#7c3aed) 10%,var(--bg,#fff))"></span>' +
+            '<span style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="height:7px;width:30%;border-radius:4px;background:color-mix(in srgb,var(--text,#111) 22%,transparent)"></span><span style="padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--primary,#7c3aed) 18%,transparent);font-size:8px;font-weight:700;color:var(--primary,#7c3aed)">Comprar</span></span>' +
+          '</span>' +
+        '</span></button>' +
+        '</div></div>';
+
       var LIGHT_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'bg', 'surface', 'cardBg', 'text'];
       var DARK_KEYS = ['darkBg', 'darkSurface', 'darkSurface2', 'cardBgDark', 'darkText', 'catColorDark', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
       function colorInputs(keys, c, mode) {
@@ -3041,7 +3067,7 @@ var VIEW_ICO = {
           return '<div class="field mb0"><label>' + esc(COLOR_LABELS[k] || k) + '</label><input type="color" data-color="' + k + '" value="' + esc(val) + '"></div>';
         }).join('');
       }
-      var coloresHtml = defaultThemeCard + '<div class="card"><h3>Colores y efectos de temas</h3><p class="desc">Usa <strong>Claro</strong> y <strong>Noche</strong> para editar cada vista por separado. El botón de modo de la tienda decide cuál se muestra. El color principal y sus variantes se comparten en ambas vistas.</p>';
+      var coloresHtml = defaultThemeCard + cardStyleCard + '<div class="card"><h3>Colores y efectos de temas</h3><p class="desc">Usa <strong>Claro</strong> y <strong>Noche</strong> para editar cada vista por separado. El botón de modo de la tienda decide cuál se muestra. El color principal y sus variantes se comparten en ambas vistas.</p>';
       themes.forEach(function (t) {
         var c = t.colors || {};
         var fx = (t.decorations || {}).fx || {};
@@ -3230,6 +3256,22 @@ var VIEW_ICO = {
           try { localStorage.setItem('gh_store_default_theme', t); } catch (e) {}
           SB.upsert('settings', { store_id: sid(), data: settings, updated_at: new Date().toISOString() }, 'store_id')
             .then(function () { toast('Tema de la tienda guardado: ' + (t === 'dark' ? 'oscuro' : 'claro'), 'ok'); })
+            .catch(function (e) { toast(e.message, 'err'); });
+        });
+      });
+
+      $all('[data-card-style]', mount).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var style = btn.getAttribute('data-card-style') === 'compact' ? 'compact' : 'classic';
+          settings.store = settings.store || {};
+          settings.store.productCardStyle = style;
+          $all('[data-card-style]', mount).forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          SB.upsert('settings', { store_id: sid(), data: settings, updated_at: new Date().toISOString() }, 'store_id')
+            .then(function () { invalidate(); toast('Estilo de tarjetas guardado', 'ok'); })
             .catch(function (e) { toast(e.message, 'err'); });
         });
       });
