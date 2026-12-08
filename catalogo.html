@@ -104,7 +104,7 @@
             overflow: hidden;
             font-weight: 700;
             color: #111827;
-            font-size: 12px;
+            font-size: 14px;
             line-height: 1.3;
             margin-bottom: 4px;
             overflow-wrap: anywhere;
@@ -122,7 +122,7 @@
             overflow-wrap: anywhere;
         }
         @media (min-width: 768px) {
-            .product-name { font-size: 13.5px; -webkit-line-clamp: 3; }
+            .product-name { font-size: 14px; -webkit-line-clamp: 3; }
             .product-sub { font-size: 12px; }
         }
         @keyframes smoothMarquee {
@@ -993,7 +993,7 @@
             overflow: hidden;
             font-weight: 700;
             color: #111827;
-            font-size: 12px;
+            font-size: 14px;
             line-height: 1.3;
             margin-bottom: 4px;
             overflow-wrap: anywhere;
@@ -1011,7 +1011,7 @@
             overflow-wrap: anywhere;
         }
         @media (min-width: 768px) {
-            .product-name { font-size: 13.5px; -webkit-line-clamp: 3; }
+            .product-name { font-size: 14px; -webkit-line-clamp: 3; }
             .product-sub { font-size: 12px; }
         }
         @keyframes smoothMarquee {
@@ -1808,9 +1808,9 @@
             gap: 8px;
         }
         .cf-reset {
-            border: 1px solid #e5e7eb;
-            background: #ffffff;
-            color: #6b7280;
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, transparent);
+            background: var(--gh-surface, #ffffff);
+            color: var(--gh-text, #6b7280);
             font-size: 11.5px;
             font-weight: 700;
             padding: 6px 12px;
@@ -1826,7 +1826,7 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #6b7280;
+            color: color-mix(in srgb, var(--gh-text, #6b7280) 62%, transparent);
             margin-bottom: 8px;
         }
         .cf-dd { position: relative; }
@@ -1836,18 +1836,18 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: var(--gh-surface, #ffffff);
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, transparent);
             border-radius: 0.9rem;
             padding: 11px 14px;
             font-size: 13.5px;
             font-weight: 600;
-            color: #111827;
+            color: var(--gh-text, #111827);
             cursor: pointer;
             font-family: inherit;
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cf-dd-btn:focus { outline: none; border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cf-dd-btn:focus { outline: none; border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cf-dd-chev { width: 15px; height: 15px; color: #9ca3af; flex-shrink: 0; transition: transform 180ms var(--pm-ease-out); }
         .cf-dd.is-open .cf-dd-chev { transform: rotate(180deg); }
         .cf-dd-menu {
@@ -1855,8 +1855,8 @@
             top: calc(100% + 6px);
             left: 0;
             right: 0;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: var(--gh-surface, #ffffff);
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, transparent);
             border-radius: 0.9rem;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
             padding: 6px;
@@ -1872,24 +1872,24 @@
             text-align: left;
             font-size: 13px;
             font-weight: 600;
-            color: #374151;
+            color: var(--gh-text, #374151);
             padding: 9px 10px;
             border-radius: 0.65rem;
             cursor: pointer;
             font-family: inherit;
             transition: background-color 120ms ease, color 120ms ease;
         }
-        .cf-dd-menu button:hover { background: #f5f3ff; color: #6d28d9; }
-        .cf-dd-menu button.is-active { background: #ede9fe; color: #6d28d9; }
+        .cf-dd-menu button:hover { background: color-mix(in srgb, var(--gh-brand, #7c3aed) 10%, transparent); color: var(--gh-brand-dark, #6d28d9); }
+        .cf-dd-menu button.is-active { background: color-mix(in srgb, var(--gh-brand, #7c3aed) 16%, transparent); color: var(--gh-brand-dark, #6d28d9); }
         .cf-select {
             width: 100%;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: var(--gh-surface, #ffffff);
+            border: 1px solid color-mix(in srgb, var(--gh-text, #111827) 14%, transparent);
             border-radius: 0.9rem;
             padding: 11px 14px;
             font-size: 13.5px;
             font-weight: 600;
-            color: #111827;
+            color: var(--gh-text, #111827);
             font-family: inherit;
             cursor: pointer;
             appearance: none;
@@ -1900,7 +1900,7 @@
             padding-right: 36px;
             transition: border-color 140ms ease, box-shadow 140ms ease;
         }
-        .cf-select:focus { outline: none; border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+        .cf-select:focus { outline: none; border-color: var(--gh-brand, #a855f7); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-brand, #a855f7) 15%, transparent); }
         .cf-prices { display: flex; align-items: center; gap: 8px; }
         .cf-input {
             flex: 1;
@@ -3222,6 +3222,8 @@
                     const nameEl = el.querySelector('.product-name');
                     const name = nameEl ? nameEl.textContent.trim() : '';
                     const subEl = el.querySelector('.product-sub');
+                    const dp = parseFloat(el.dataset.price);
+                    const price = !isNaN(dp) ? dp : (priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')) : 0);
                     return {
                         el: el,
                         i: i,
@@ -3229,7 +3231,7 @@
                         cat: el.dataset.cat || '',
                         subcat: el.dataset.subcat || '',
                         text: (name + ' ' + (subEl ? subEl.textContent : '')).toLowerCase(),
-                        price: priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')) : 0
+                        price: isNaN(price) ? 0 : price
                     };
                 });
             }
@@ -3677,6 +3679,6 @@
     <script src="assets/js/bottomnav.js?v=20261209"></script>
     <script src="assets/js/transition.js?v=20261135"></script>
     <!-- Datos dinamicos (Supabase): config/sb/data ya cargados en <head> -->
-    <script src="assets/js/store.js?v=20261211"></script>
+    <script src="assets/js/store.js?v=20261212"></script>
 </body>
 </html>

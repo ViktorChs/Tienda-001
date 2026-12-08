@@ -422,9 +422,10 @@
     var sub = card.querySelector('.product-sub');
     if (sub) sub.textContent = p.sub || '';
     var price = Array.prototype.slice.call(card.querySelectorAll('span')).filter(function (s) {
-      return s.textContent.indexOf('$') !== -1 || s.className.indexOf('font-extrabold') !== -1;
+      return s.textContent.indexOf('$') > -1 || s.textContent.indexOf('Bs') > -1;
     })[0];
     if (price) price.textContent = money(p.price);
+    card.dataset.price = String(Number(p.price) || 0);
     var badge = card.querySelector('span[class*="top-2"]');
     if (badge) {
       if (p.badge) { badge.textContent = p.badge; badge.style.display = ''; }
