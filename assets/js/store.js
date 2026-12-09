@@ -422,8 +422,8 @@
     if (h4) h4.textContent = p.name;
     var sub = card.querySelector('.product-sub');
     if (sub) sub.textContent = p.sub || '';
-    var price = Array.prototype.slice.call(card.querySelectorAll('span')).filter(function (s) {
-      return s.textContent.indexOf('$') > -1 || s.textContent.indexOf('Bs') > -1;
+    var price = card.querySelector('.product-price') || Array.prototype.slice.call(card.querySelectorAll('span')).filter(function (s) {
+      return s.className.indexOf('font-extrabold') > -1 || s.textContent.indexOf('$') > -1 || s.textContent.indexOf('Bs') > -1;
     })[0];
     if (price) price.textContent = money(p.price);
     card.dataset.price = String(Number(p.price) || 0);
@@ -446,7 +446,7 @@
         '<p class="product-sub"></p>' +
       '</div>' +
       '<div class="relative z-10 flex items-center justify-between mt-3 pt-3 border-t border-gray-100">' +
-        '<span class="text-gray-900 font-extrabold text-base"></span>' +
+        '<span class="product-price text-gray-900 font-extrabold text-base"></span>' +
       '</div>' +
       '<button class="gh-add-btn absolute bottom-2 right-2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors shadow-sm cursor-pointer" title="Agregar al carrito" aria-label="Agregar al carrito">' +
         '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
@@ -464,7 +464,7 @@
         '</div>' +
       '</div>' +
       '<div class="relative z-10 flex items-center justify-between gap-2 mt-auto pt-3 border-t border-gray-100">' +
-        '<span class="text-gray-900 font-extrabold text-base"></span>' +
+        '<span class="product-price text-gray-900 font-extrabold text-base"></span>' +
         '<button class="gh-add-btn gh-add-btn--label inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer shrink-0" title="Agregar al carrito" aria-label="Agregar al carrito">' +
           '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
           '<span>Comprar</span>' +
