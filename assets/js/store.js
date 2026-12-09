@@ -311,6 +311,14 @@
     var logoEls = document.querySelectorAll('.pl-logo, .hero-logo-img, [data-gh-logo]');
     if (logo) {
       Array.prototype.forEach.call(logoEls, function (im) { im.src = logo; im.style.display = ''; });
+      var icon = document.querySelector('link[rel~="icon"]') || document.createElement('link');
+      icon.rel = 'icon';
+      icon.href = logo;
+      if (!icon.parentNode) document.head.appendChild(icon);
+      var apple = document.querySelector('link[rel="apple-touch-icon"]') || document.createElement('link');
+      apple.rel = 'apple-touch-icon';
+      apple.href = logo;
+      if (!apple.parentNode) document.head.appendChild(apple);
     } else if (hasStoreLogo) {
       Array.prototype.forEach.call(logoEls, function (im) { im.removeAttribute('src'); im.style.display = 'none'; });
     }
