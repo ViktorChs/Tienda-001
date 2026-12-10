@@ -525,10 +525,6 @@
     return id ? ('producto.html?id=' + encodeURIComponent(id)) : '';
   }
   function activateProduct(card) {
-    if (window.GH_PRODUCT_MODAL === true) {
-      window.dispatchEvent(new CustomEvent('gh:product-open', { detail: { card: card } }));
-      return;
-    }
     var href = productHref(card);
     if (href) location.href = href;
   }
