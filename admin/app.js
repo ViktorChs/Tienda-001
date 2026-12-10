@@ -2901,28 +2901,40 @@ var VIEW_ICO = {
     footerDarkFrom: '#0a0714',
     footerDarkTo: '#0f0a1e',
     footerDarkBorder: '#2a2f3a',
-    footerDarkDivider: '#3a2c6b'
+    footerDarkDivider: '#3a2c6b',
+    productNavBg: '#ffffff',
+    productNavIcon: '#374151',
+    productNavText: '#111827',
+    productNavBgDark: '#111111',
+    productNavIconDark: '#e5e7eb',
+    productNavTextDark: '#f3f4f6'
   };
   var COLOR_LABELS = {
     brand: 'Color principal (botones y enlaces)',
     brandDark: 'Color principal al pasar el mouse',
     brandLight: 'Color principal suave (detalles)',
     accent: 'Color de acento',
-    catColor: 'Color del modal de categorías',
-    catColorDark: 'Color del modal de categorías (noche)',
-    bg: 'Fondo de la página',
+    catColor: 'Color del modal de categor�as',
+    catColorDark: 'Color del modal de categor�as (noche)',
+    bg: 'Fondo de la p�gina',
     surface: 'Fondo de paneles',
     cardBg: 'Fondo de tarjetas de producto',
     text: 'Color de texto',
-    darkBg: 'Fondo de la página (noche)',
+    darkBg: 'Fondo de la p�gina (noche)',
     darkSurface: 'Fondo de paneles (noche)',
     darkSurface2: 'Fondo de secciones (noche)',
     cardBgDark: 'Fondo de tarjetas de producto (noche)',
     darkText: 'Color de texto (noche)',
-    footerDarkFrom: 'Footer oscuro · inicio',
-    footerDarkTo: 'Footer oscuro · final',
-    footerDarkBorder: 'Footer oscuro · borde superior',
-    footerDarkDivider: 'Footer oscuro · divisor interior'
+    footerDarkFrom: 'Footer oscuro � inicio',
+    footerDarkTo: 'Footer oscuro � final',
+    footerDarkBorder: 'Footer oscuro � borde superior',
+    footerDarkDivider: 'Footer oscuro � divisor interior',
+    productNavBg: 'Barra superior producto � fondo',
+    productNavIcon: 'Barra superior producto � iconos',
+    productNavText: 'Barra superior producto � texto',
+    productNavBgDark: 'Barra superior producto � fondo (noche)',
+    productNavIconDark: 'Barra superior producto � iconos (noche)',
+    productNavTextDark: 'Barra superior producto � texto (noche)'
   };
 
   function renderThemes(mount) {
@@ -3075,8 +3087,8 @@ var VIEW_ICO = {
           '</select>' +
         '</div></div>';
 
-      var LIGHT_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'bg', 'surface', 'cardBg', 'text'];
-      var DARK_KEYS = ['darkBg', 'darkSurface', 'darkSurface2', 'cardBgDark', 'darkText', 'catColorDark', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider'];
+      var LIGHT_KEYS = ['brand', 'brandDark', 'brandLight', 'accent', 'catColor', 'bg', 'surface', 'cardBg', 'text', 'productNavBg', 'productNavIcon', 'productNavText'];
+      var DARK_KEYS = ['darkBg', 'darkSurface', 'darkSurface2', 'cardBgDark', 'darkText', 'catColorDark', 'footerDarkFrom', 'footerDarkTo', 'footerDarkBorder', 'footerDarkDivider', 'productNavBgDark', 'productNavIconDark', 'productNavTextDark'];
       function colorInputs(keys, c, mode) {
         return keys.map(function (k) {
           var val = c[k] === 'transparent' ? (COLOR_DEFAULTS[k] || '#ffffff') : (c[k] || COLOR_DEFAULTS[k] || '#7c3aed');

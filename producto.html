@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://isnbkqgzncjgttijzlmo.supabase.co">
     <script src="assets/js/boot.js?v=20261203"></script>
-    <script src="assets/js/theme.js?v=20261026"></script>
+    <script src="assets/js/theme.js?v=20261217"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/ox1.js?v=20261112"></script>
     <script src="assets/js/brand.js?v=20261112"></script>
@@ -620,6 +620,22 @@
         }
         .btt.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 
+
+        /* Product top nav */
+        .pp-topnav { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .pp-nav-btn { width:40px;height:40px;border:0;background:transparent;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto; }
+        .pp-nav-btn:hover { background: rgba(0,0,0,.05); }
+        .pp-search { flex:1 1 220px; min-width:0; max-width:760px; height:42px; display:flex; align-items:center; gap:10px; padding:0 14px; border-radius:999px; background: rgba(127,127,127,.10); border:1px solid rgba(127,127,127,.18); }
+        .pp-search:focus-within { border-color: var(--gh-brand,#7c3aed); box-shadow: 0 0 0 3px rgba(124,58,237,.10); }
+        .pp-search-ico { flex:0 0 auto; opacity:.85; }
+        .pp-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:14px; color:inherit; }
+        .pp-search input::placeholder { color: currentColor; opacity:.55; }
+        .pp-nav-actions { margin-left:auto; display:flex; align-items:center; gap:4px; flex:0 0 auto; }
+        .pp-nav-actions .gh-theme-toggle { position:static !important; width:40px; height:40px; margin:0; box-shadow:none; border:0; background:transparent; color:inherit; }
+        .pp-nav-actions .gh-theme-toggle:hover { background: rgba(0,0,0,.05); transform:none; box-shadow:none; }
+        [data-theme="dark"] .pp-search { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.10); }
+        [data-theme="dark"] .pp-nav-btn:hover, [data-theme="dark"] .pp-nav-actions .gh-theme-toggle:hover { background: rgba(255,255,255,.08); }
+        @media (max-width: 520px) { .pp-search { height:40px; padding:0 10px; gap:8px; } .pp-search input { font-size:13px; } }
         @media (max-width: 1080px) {
             .pp-hero { grid-template-columns: 1fr; }
             .pp-media { position: static; }
@@ -653,27 +669,17 @@
     
 
     <!-- Navigation Header -->
-    <nav class="fixed top-0 left-0 w-full h-16 z-30 flex items-center justify-between px-4 sm:px-8 border-b border-gray-200/40" style="background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 70%, rgba(255, 255, 255, 0) 100%); backdrop-filter: blur(8px);">
-        <div class="flex items-center space-x-8 flex-shrink-0">
-            <a href="index.html" class="flex items-center space-x-2">
-                <span class="font-bold text-gray-900 tracking-wide text-sm sm:text-base" data-gh="name"></span>
-            </a>
-        </div>
-
-        <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-gray-700 absolute left-1/2 -translate-x-1/2">
-            <a href="index.html#inicio" class="hover:text-purple-600 transition-colors">Inicio</a>
-            <a href="catalogo.html" class="text-purple-600 font-semibold">Productos</a>
-            <a href="index.html#productos" class="js-cat-nav hover:text-purple-600 transition-colors cursor-pointer">Categorias</a>
-            <a href="ubicacion.html" class="hover:text-purple-600 transition-colors">Ubicación</a>
-            <a href="contacto.html" class="hover:text-purple-600 transition-colors">Contacto</a>
-        </div>
-
-        <div class="flex items-center space-x-2 sm:space-x-3 text-gray-800">
-            <button id="navBurger" class="lg:hidden p-2 rounded-full hover:bg-gray-200/60 transition-colors" title="Menú" aria-label="Abrir menú">
-                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-            </button>
-            <button id="navCart" class="p-2 rounded-full hover:bg-gray-200/60 transition-colors relative" title="Carrito" aria-label="Abrir carrito">
-                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <nav id="ppTopNav" class="pp-topnav fixed top-0 left-0 w-full h-16 z-30 flex items-center gap-2 sm:gap-3 px-3 sm:px-6 border-b" style="background:var(--gh-product-nav-bg,#ffffff);border-color:rgba(0,0,0,.08);color:var(--gh-product-nav-icon,#374151);">
+        <button id="ppBack" type="button" class="pp-nav-btn" aria-label="Volver atras" title="Volver" style="color:var(--gh-product-nav-icon,#374151)">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <form id="ppSearchForm" class="pp-search" role="search">
+            <svg class="pp-search-ico" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--gh-product-nav-icon,#6b7280)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="ppSearchInput" type="search" placeholder="Buscar en la tienda" autocomplete="off" aria-label="Buscar productos" style="color:var(--gh-product-nav-text,#111827)">
+        </form>
+        <div class="pp-nav-actions" id="ppNavActions" data-gh-theme-anchor>
+            <button id="navCart" class="pp-nav-btn relative" title="Carrito" aria-label="Abrir carrito" style="color:var(--gh-product-nav-icon,#374151)">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span id="cartCount" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shadow-md" hidden>0</span>
             </button>
         </div>
@@ -964,16 +970,25 @@
             var menu = document.getElementById('navMenu');
             var burger = document.getElementById('navBurger');
             var closeBtn = document.getElementById('nmClose');
+            if (!menu) return;
             function shut() { menu.classList.remove('is-open'); }
-            burger.addEventListener('click', function () { menu.classList.add('is-open'); });
-            closeBtn.addEventListener('click', shut);
+            if (burger) burger.addEventListener('click', function () { menu.classList.add('is-open'); });
+            if (closeBtn) closeBtn.addEventListener('click', shut);
             menu.addEventListener('click', function (e) { if (e.target === menu) shut(); });
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) shut(); });
         })();
     </script>
     <script src="assets/js/categorias.js?v=20261211"></script>
     <script src="assets/js/bottomnav.js?v=20261209"></script>
-    <script src="assets/js/store.js?v=20261216"></script>
+    <script src="assets/js/store.js?v=20261217"></script>
+    <script>
+      (function(){
+        var D=window.GigaData||{}; var name=(D.settings&&D.settings.store&&D.settings.store.name)||'la tienda';
+        var inp=document.getElementById('ppSearchInput'); if(inp) inp.placeholder='Buscar en ' + name;
+        var back=document.getElementById('ppBack'); if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='catalogo.html'; });
+        var form=document.getElementById('ppSearchForm'); if(form) form.addEventListener('submit', function(e){ e.preventDefault(); var q=(inp&&inp.value||'').trim(); location.href='catalogo.html'+(q?('?q='+encodeURIComponent(q)):''); });
+      })();
+    </script>
     <script>
         (function () {
             'use strict';

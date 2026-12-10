@@ -64,6 +64,8 @@
     }
 
     function findAnchor() {
+        var explicit = document.querySelector('[data-gh-theme-anchor]');
+        if (explicit) return explicit;
         var nav = document.querySelector('nav.fixed.top-0') || document.querySelector('header nav') || document.querySelector('nav');
         if (!nav) return null;
         var kids = Array.prototype.slice.call(nav.children).filter(function (el) { return el.nodeType === 1; });

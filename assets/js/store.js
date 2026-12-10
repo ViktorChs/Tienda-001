@@ -63,7 +63,10 @@
         ';--gh-bg:' + v('bg', '#ffffff') +
         ';--gh-surface:' + v('surface', '#f9fafb') +
         ';--gh-card-bg:' + bg('cardBg', '#ffffff') +
-        ';--gh-text:' + v('text', '#111827') + ';}',
+        ';--gh-text:' + v('text', '#111827') +
+        ';--gh-product-nav-bg:' + hex6(c.productNavBg, '#ffffff') +
+        ';--gh-product-nav-icon:' + hex6(c.productNavIcon, '#374151') +
+        ';--gh-product-nav-text:' + hex6(c.productNavText, '#111827') + ';}',
       'html.dark{--gh-bg:' + v('darkBg', '#000000') +
         ';--gh-surface:' + v('darkSurface', '#111111') +
         ';--gh-surface-2:' + v('darkSurface2', '#171a21') +
@@ -73,7 +76,10 @@
         ';--gh-footer-from:' + hex6(c.footerDarkFrom, '#0a0a0a') +
         ';--gh-footer-to:' + hex6(c.footerDarkTo, '#111111') +
         ';--gh-footer-border:' + hex6(c.footerDarkBorder, '#2a2f3a') +
-        ';--gh-footer-divider:' + hex6(c.footerDarkDivider, '#3a2c6b') + ';}',
+        ';--gh-footer-divider:' + hex6(c.footerDarkDivider, '#3a2c6b') +
+        ';--gh-product-nav-bg:' + hex6(c.productNavBgDark, '#111111') +
+        ';--gh-product-nav-icon:' + hex6(c.productNavIconDark, '#e5e7eb') +
+        ';--gh-product-nav-text:' + hex6(c.productNavTextDark, '#f3f4f6') + ';}',
       'body{background-color:var(--gh-bg)!important;color:var(--gh-text)!important}',
       '.bg-white,.bg-white\\/60,.bg-white\\/80,.bg-white\\/85,.bg-white\\/90,.bg-white\\/95{background-color:var(--gh-surface)!important}',
       '.bg-gray-50{background-color:var(--gh-bg)!important}',
@@ -226,6 +232,10 @@
   }
 
   /* Ajuste de tamaño del logo (store.logoSize.{mobile,tablet,desktop} o logoScale %). */
+  function applyProductNavName(settings) {
+    var inp = document.getElementById('ppSearchInput');
+    if (inp) inp.placeholder = 'Buscar en ' + ((settings && settings.store && settings.store.name) || 'la tienda');
+  }
   function applyLogoSize(store) {
     var ls = (store && store.logoSize) || {};
     var fallback = Number(store && store.logoScale);
@@ -753,7 +763,7 @@
       if (window.GHTheme && window.GHTheme.setDefault) {
         window.GHTheme.setDefault(((D.settings.store || {}).defaultTheme) || 'light');
       }
-      applyTheme(D.settings, D.themes || []); hydrateTexts(D.settings); applyClosedBanner(D.settings.store); applyLogoSize(D.settings.store); applyPageAccess(D.settings.store || {});
+      applyTheme(D.settings, D.themes || []); hydrateTexts(D.settings); applyClosedBanner(D.settings.store); applyLogoSize(D.settings.store); applyProductNavName(D.settings); applyPageAccess(D.settings.store || {});
     }
 
     var products = D.products || [];
