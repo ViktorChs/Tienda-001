@@ -519,10 +519,39 @@
     if (t.nodeType !== 1) t = t.parentElement || t.parentNode;
     return t && t.closest ? t.closest(selector) : null;
   }
+  function slugify(s){
+    return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || 'producto';
+  }
+  function productSlug(p){
+    if (!p) return 'producto';
+    var base = slugify(p.name || p.id || 'producto');
+    var same = (ALL_PRODUCTS||[]).filter(function(x){ return slugify(x.name||x.id||'producto') === base; });
+    if (same.length > 1){
+      var idx = same.findIndex(function(x){ return String(x.id) === String(p.id); });
+      if (idx > 0) base = base + '-' + (idx+1);
+    }
+    return base;
+  }
+  function findProductBySlug(slug){
+    slug = String(slug||'').trim().toLowerCase();
+    if(!slug) return null;
+    var list = ALL_PRODUCTS || [];
+    var exact = list.filter(function(p){ return productSlug(p) === slug; })[0];
+    if (exact) return exact;
+    return list.filter(function(p){ return slugify(p.name||p.id||'') === slug; })[0] || null;
+  }
   function productHref(card) {
     var p = card && card.__gdata;
-    var id = (p && p.id) || (card && card.dataset.id);
-    return id ? ('producto.html?id=' + encodeURIComponent(id)) : '';
+    if (!p) {
+      var id = card && card.dataset && card.dataset.id;
+      if (id) p = (ALL_PRODUCTS||[]).filter(function(x){ return String(x.id) === String(id); })[0];
+    }
+    if (!p) {
+      var name = norm(card && (card.getAttribute('data-name') || (card.querySelector('.product-name') && card.querySelector('.product-name').textContent)));
+      p = (ALL_PRODUCTS||[]).filter(function (x) { return norm(x.name) === name; })[0];
+    }
+    var slug = p ? productSlug(p) : '';
+    return slug ? ('producto.html?p=' + encodeURIComponent(slug)) : 'producto.html';
   }
   function activateProduct(card) {
     var href = productHref(card);
@@ -695,7 +724,7 @@
     }).slice(0, 24);
     if (!list.length) { searchResults.innerHTML = '<div style="padding:20px;text-align:center;color:#6b7280;font-size:13px">Sin resultados</div>'; return; }
     searchResults.innerHTML = list.map(function (p) {
-      return '<a href="producto.html?id=' + encodeURIComponent(p.id) + '" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#111827">' +
+      return '<a href="producto.html?p=' + encodeURIComponent(productSlug(p)) + '" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#111827">' +
         '<img loading="lazy" decoding="async" src="' + imgSrc(p.image, 88) + '" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;background:#fff">' +
         '<span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + String(p.name).replace(/</g, '&lt;') + '</span>' +
         '<span style="display:block;color:#6b7280;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + String(p.sub || '').replace(/</g, '&lt;') + '</span></span>' +

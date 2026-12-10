@@ -1044,20 +1044,45 @@
                 var s = window.GigaData && GigaData.store ? GigaData.store() : {};
                 return s.name || 'la tienda';
             };
-            var productId = function () {
+            function slugify(s){
+              return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || 'producto';
+            }
+            function pSlug(p){
+              var base = slugify(p && (p.name || p.id || 'producto'));
+              var same = (window.GigaData && GigaData.products || []).filter(function(x){ return !x.hidden && slugify(x.name||x.id||'producto') === base; });
+              if (same.length > 1){ var idx = same.findIndex(function(x){ return String(x.id) === String(p.id); }); if (idx > 0) base = base + '-' + (idx+1); }
+              return base;
+            }
+            var productKey = function () {
                 var p = new URLSearchParams(location.search);
-                return p.get('id') || p.get('p') || '';
+                return (p.get('p') || p.get('slug') || '').trim().toLowerCase();
+            };
+            var legacyProductId = function () {
+                var p = new URLSearchParams(location.search);
+                return String(p.get('id') || '').trim();
             };
 
-            function productUrl(id) {
-                return 'producto.html?id=' + encodeURIComponent(String(id));
+            function productUrl(pOrId) {
+                var D = window.GigaData || {};
+                var p = (typeof pOrId === 'object' && pOrId) ? pOrId : (D.products || []).filter(function(x){ return String(x.id) === String(pOrId); })[0];
+                var slug = p ? pSlug(p) : String(pOrId||'');
+                return 'producto.html?p=' + encodeURIComponent(slug);
             }
 
             function currentProduct() {
-                var id = productId();
-                if (!id) return null;
+                var slug = productKey();
                 var D = window.GigaData || {};
-                return (D.products || []).filter(function (p) { return !p.hidden && String(p.id) === String(id); })[0] || null;
+                var list = (D.products || []).filter(function (p) { return !p.hidden; });
+                var found = null;
+                if (slug) found = list.filter(function(p){ return pSlug(p) === slug; })[0] || list.filter(function(p){ return slugify(p.name||'') === slug; })[0] || null;
+                if (!found) {
+                  var legacyId = legacyProductId();
+                  if (legacyId) found = list.filter(function(p){ return String(p.id) === legacyId; })[0] || null;
+                }
+                if (found && legacyProductId()) {
+                  try { var clean = new URL(location.href); clean.search=''; clean.hash=''; clean.searchParams.set('p', pSlug(found)); history.replaceState(null,'',clean.toString()); } catch(e) {}
+                }
+                return found;
             }
 
             function showNotFound() {
@@ -1213,7 +1238,7 @@
                 if (!list.length) { related.hidden = true; return; }
                 related.hidden = false;
                 relatedGrid.innerHTML = list.map(function (x) {
-                    return '<a class="pp-card" href="' + productUrl(x.id) + '">' +
+                    return '<a class="pp-card" href="' + productUrl(x) + '">' +
                         '<div class="pp-card-img"><img src="' + escHtml(resolveImg(x.image, 520)) + '" alt="" loading="lazy" decoding="async"></div>' +
                         '<div class="pp-card-body"><span class="pp-card-name">' + escHtml(x.name) + '</span>' +
                         (x.sub ? '<span class="pp-card-sub">' + escHtml(x.sub) + '</span>' : '') +
