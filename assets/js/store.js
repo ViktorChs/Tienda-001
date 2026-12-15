@@ -553,14 +553,35 @@
     var slug = p ? productSlug(p) : '';
     return slug ? ('producto.html?p=' + encodeURIComponent(slug)) : 'producto.html';
   }
-  function activateProduct(card) {
-    var href = productHref(card);
-    if (href) location.href = href;
+  function goToWithTransition(href, ev) {
+    if (!href) return;
+    if (ev) {
+      if (ev.defaultPrevented || (ev.button && ev.button !== 0) || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var a = closestEl(ev, 'a');
+      if (a && a.target && a.target !== '_self') return;
+      ev.preventDefault();
+    }
+    if (window.GHTransition && typeof window.GHTransition.play === 'function') {
+      window.GHTransition.play(null, function () { location.href = href; });
+      return;
+    }
+    location.href = href;
+  }
+  function activateProduct(card, ev) {
+    goToWithTransition(productHref(card), ev);
   }
   document.addEventListener('click', function (e) {
     var card = closestEl(e, '.product-card');
     if (!card || closestEl(e, 'button, a')) return;
-    activateProduct(card);
+    activateProduct(card, e);
+  });
+  document.addEventListener('click', function (e) {
+    var a = closestEl(e, 'a[href]');
+    if (!a || e.defaultPrevented) return;
+    var url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (url.origin !== location.origin || !/\/producto\.html$/.test(url.pathname)) return;
+    goToWithTransition(url.href, e);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
