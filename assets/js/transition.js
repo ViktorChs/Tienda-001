@@ -9,6 +9,8 @@
     var TOTAL = 380;
     var HOLD = 260;
     var SPREAD = TOTAL * 0.7;
+    var PENDING_KEY = 'gh_transition_pending';
+    var PENDING_BG = 'gh_transition_bg';
 
     function gridBg() {
         if (window.GH_TRANSITION_BG) return window.GH_TRANSITION_BG;
@@ -43,6 +45,7 @@
         s.textContent =
             '#' + GRID_ID + '{position:fixed;inset:-2px;z-index:9999;display:grid;opacity:0;visibility:hidden;pointer-events:none;}'
             + '#' + GRID_ID + '.active{opacity:1;visibility:visible;pointer-events:auto;}'
+            + 'html.gh-booting body > #' + GRID_ID + '{visibility:visible !important;}'
             + '.' + SQ + '{background-color:var(--gh-transition-bg,' + GRID_BG + ');transform:scale(0);transition:transform ' + TRANSITION + 'ms cubic-bezier(0.16,1,0.3,1);will-change:transform;width:101%;height:101%;}'
             + '.' + SQ + '.show{transform:scale(1.02);}'
             + '.' + SQ + '.hide{transform:scale(0);}';
@@ -80,7 +83,7 @@
                 grid = document.createElement('div');
                 grid.id = GRID_ID;
                 grid.setAttribute('aria-hidden', 'true');
-                document.body.appendChild(grid);
+                (document.body || document.documentElement).appendChild(grid);
             }
         }
         computeGrid();
@@ -98,6 +101,69 @@
             }, delay);
         });
         setTimeout(cb, SPREAD + TRANSITION);
+    }
+
+    function setCoveredInstant() {
+        squares.forEach(function (sq) {
+            sq.style.transition = 'none';
+            sq.classList.add('show');
+            sq.classList.remove('hide');
+        });
+        if (grid) grid.offsetHeight;
+        squares.forEach(function (sq) { sq.style.transition = ''; });
+    }
+
+    function cover(mid) {
+        if (busy) {
+            if (mid) mid();
+            return;
+        }
+        ensureGrid();
+        if (skipped()) {
+            if (mid) mid();
+            return;
+        }
+        busy = true;
+        grid.style.setProperty('--gh-transition-bg', gridBg());
+        grid.classList.add('active');
+        animate(true, function () {
+            busy = false;
+            if (mid) mid();
+        });
+    }
+
+    function navigate(href) {
+        if (!href) return;
+        if (skipped() || busy) { location.href = href; return; }
+        var bg = gridBg();
+        try { sessionStorage.setItem(PENDING_KEY, '1'); sessionStorage.setItem(PENDING_BG, bg); } catch (e) {}
+        cover(function () { location.href = href; });
+    }
+
+    function resumePending() {
+        var pending = '';
+        var bg = '';
+        try {
+            pending = sessionStorage.getItem(PENDING_KEY) || '';
+            bg = sessionStorage.getItem(PENDING_BG) || '';
+            sessionStorage.removeItem(PENDING_KEY);
+            sessionStorage.removeItem(PENDING_BG);
+        } catch (e) {}
+        if (!pending) return;
+        function go() {
+            if (skipped()) return;
+            ensureGrid();
+            grid.style.setProperty('--gh-transition-bg', bg || gridBg());
+            grid.classList.add('active');
+            setCoveredInstant();
+            busy = true;
+            animate(false, function () {
+                grid.classList.remove('active');
+                busy = false;
+            });
+        }
+        if (document.body) go();
+        else document.addEventListener('DOMContentLoaded', go);
     }
 
     function play(mid, done) {
@@ -141,6 +207,9 @@
 
     window.GHTransition = {
         play: play,
+        cover: cover,
+        navigate: navigate,
+        resumePending: resumePending,
         isBusy: function () { return busy; }
     };
 })();

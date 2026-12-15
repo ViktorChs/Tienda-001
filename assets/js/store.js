@@ -561,8 +561,8 @@
       if (a && a.target && a.target !== '_self') return;
       ev.preventDefault();
     }
-    if (window.GHTransition && typeof window.GHTransition.play === 'function') {
-      window.GHTransition.play(null, function () { location.href = href; });
+    if (window.GHTransition && typeof window.GHTransition.navigate === 'function') {
+      window.GHTransition.navigate(href);
       return;
     }
     location.href = href;
