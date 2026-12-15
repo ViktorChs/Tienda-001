@@ -11,6 +11,7 @@
     var SPREAD = TOTAL * 0.7;
     var PENDING_KEY = 'gh_transition_pending';
     var PENDING_BG = 'gh_transition_bg';
+    var DISABLED = true;
 
     function gridBg() {
         if (window.GH_TRANSITION_BG) return window.GH_TRANSITION_BG;
@@ -35,7 +36,7 @@
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.GH_FORCE_REDUCED === true; } catch (e) { reduce = false; }
 
     function skipped() {
-        return reduce || window.GH_TRANSITION_ENABLED === false;
+        return DISABLED || reduce || window.GH_TRANSITION_ENABLED === false;
     }
 
     function injectStyle() {

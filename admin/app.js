@@ -3128,13 +3128,13 @@ var VIEW_ICO = {
           '<div class="row" style="margin-top:8px">' +
             '<div class="field mb0"><label>Grosor del borde (px)</label><input type="number" min="1" max="8" step="1" data-fx-ring="' + esc(t.id) + '" value="' + esc(fx.ring != null ? fx.ring : 2) + '"></div>' +
             '<div class="field mb0"><label>Velocidad del giro (s)</label><input type="number" min="0.5" max="12" step="0.1" data-fx-speed="' + esc(t.id) + '" value="' + esc(fx.speed != null ? fx.speed : 3.2) + '"></div>' +
-            '<div class="field mb0"><label>Color de transición</label><input type="color" data-fx-transition-color="' + esc(t.id) + '" value="' + esc(fx.transitionColor || '#2a1b4d') + '"></div>' +
+            '<div class="field mb0" hidden><label>Color de transición</label><input type="color" data-fx-transition-color="' + esc(t.id) + '" value="' + esc(fx.transitionColor || '#2a1b4d') + '" disabled></div>' +
           '</div>' +
           '<div class="row" style="margin-top:10px">' +
             '<label class="check"><input type="checkbox" data-fx-enabled="' + esc(t.id) + '"' + (fx.enabled !== false ? ' checked' : '') + '><span>Efecto hover activo</span></label>' +
             '<label class="check"><input type="checkbox" data-fx-animate="' + esc(t.id) + '"' + (fx.animate !== false ? ' checked' : '') + '><span>Girar el borde</span></label>' +
             '<label class="check"><input type="checkbox" data-fx-glow="' + esc(t.id) + '"' + (fx.glow !== false ? ' checked' : '') + '><span>Resplandor exterior</span></label>' +
-            '<label class="check"><input type="checkbox" data-fx-transition="' + esc(t.id) + '"' + (fx.transition !== false ? ' checked' : '') + '><span>Transición de cuadros entre páginas</span></label>' +
+            '<label class="check" hidden><input type="checkbox" data-fx-transition="' + esc(t.id) + '" disabled><span>Transición de cuadros entre páginas</span></label>' +
           '</div>' +
           '<div class="field" style="margin-top:12px"><label>Vista previa</label>' +
             '<div class="theme-preview" data-preview>' +
@@ -3355,7 +3355,7 @@ var VIEW_ICO = {
             enabled: box.querySelector('[data-fx-enabled]').checked,
             animate: box.querySelector('[data-fx-animate]').checked,
             glow: box.querySelector('[data-fx-glow]').checked,
-            transition: box.querySelector('[data-fx-transition]').checked,
+            transition: false,
             transitionColor: box.querySelector('[data-fx-transition-color]').value
           };
           var deco = Object.assign({}, theme.decorations, {

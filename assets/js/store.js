@@ -175,7 +175,7 @@
 
     var tc = String(fx.transitionColor || '').trim();
     window.GH_TRANSITION_BG = (tc && tc !== 'auto') ? (hex6(tc, '') || '') : '';
-    window.GH_TRANSITION_ENABLED = fx.transition !== false;
+    window.GH_TRANSITION_ENABLED = false;
   }
 
   function applyBanner(b) {
