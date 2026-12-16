@@ -117,20 +117,18 @@
         .pp-media {
             position: sticky;
             top: 84px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
             align-self: start;
             width: min(100%, 580px);
+            --pp-thumb-rail: 96px;
         }
         .pp-main-img {
             position: relative;
             aspect-ratio: 1 / 1;
             width: 100%;
             max-height: min(62svh, 580px);
-            display: flex;
+            display: grid;
+            grid-template-columns: var(--pp-thumb-rail) minmax(0, 1fr);
             align-items: center;
-            justify-content: center;
             overflow: hidden;
             border: 1px solid var(--pp-line);
             border-radius: 26px;
@@ -138,19 +136,21 @@
                 radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--pp-brand) 10%, transparent) 0%, transparent 42%),
                 linear-gradient(145deg, var(--pp-card) 0%, var(--pp-soft) 100%);
         }
-        .pp-main-img img {
+        .pp-main-img > img {
             width: 100%;
             height: 100%;
+            min-width: 0;
+            min-height: 0;
             max-height: inherit;
             object-fit: contain;
-            padding: clamp(16px, 3.5vw, 52px);
+            padding: clamp(14px, 3vw, 42px);
             box-sizing: border-box;
             display: block;
         }
         .pp-badge {
             position: absolute;
             top: 18px;
-            left: 18px;
+            right: 18px;
             z-index: 2;
             padding: 6px 12px;
             border-radius: 999px;
@@ -163,12 +163,24 @@
         }
         .pp-thumbs {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: var(--pp-thumb-rail);
+            height: 100%;
+            max-height: inherit;
+            padding: 10px 0 10px 10px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            z-index: 3;
         }
         .pp-thumb {
+            position: relative;
             width: 76px;
             height: 76px;
+            flex: 0 0 auto;
             padding: 0;
             overflow: hidden;
             border: 2px solid transparent;
@@ -186,6 +198,78 @@
             padding: 8px;
             box-sizing: border-box;
         }
+        .pp-thumb-more span {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(17, 24, 39, .68);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-thumb-more img { opacity: .48; }
+        .pg-dialog {
+            width: min(100% - 24px, 960px);
+            max-width: 960px;
+            max-height: min(86svh, 820px);
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--pp-line);
+            border-radius: 20px;
+            background: var(--pp-card);
+            color: var(--pp-ink);
+            overflow: hidden;
+            box-shadow: 0 24px 70px color-mix(in srgb, var(--pp-ink) 28%, transparent);
+        }
+        dialog:modal { overscroll-behavior: contain; }
+        .pg-dialog::backdrop {
+            background: rgba(17, 24, 39, .62);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .pg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--pp-line);
+        }
+        .pg-head h2 { margin: 0; font-size: 14px; font-weight: 850; }
+        .pg-close {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--pp-line);
+            border-radius: 999px;
+            background: var(--pp-bg);
+            color: var(--pp-ink);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .pg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+            gap: 10px;
+            padding: 16px;
+            max-height: calc(min(86svh, 820px) - 66px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .pg-grid button {
+            aspect-ratio: 1 / 1;
+            padding: 6px;
+            border: 2px solid var(--pp-line);
+            border-radius: 14px;
+            background: var(--pp-soft);
+            cursor: pointer;
+        }
+        .pg-grid button.is-active { border-color: var(--pp-brand); }
+        .pg-grid img { width: 100%; height: 100%; object-fit: contain; }
 
         .pp-info { min-width: 0; padding-top: 4px; max-width: 640px; }
         .pp-kicker {
@@ -678,7 +762,7 @@
             .pp-wrap { width: min(100% - 28px, 1500px); }
             .pp-details { grid-template-columns: 1fr; gap: 28px; }
             .pp-title { font-size: clamp(1.75rem, 8vw, 2.4rem); }
-            .pp-main-img { border-radius: 18px; }
+            .pp-main-img { border-radius: 18px; --pp-thumb-rail: 84px; }
             .pp-thumb { width: 68px; height: 68px; }
             .pp-actions .pp-btn-primary, .pp-actions .pp-btn-buy { flex-basis: 100%; }
             .pp-related-head { align-items: flex-start; flex-direction: column; gap: 8px; }
@@ -688,6 +772,8 @@
             .pp-card-body { padding: 11px; }
             .pp-card-name { font-size: 12px; }
             .pp-price-row { align-items: flex-start; }
+            .pp-main-img { --pp-thumb-rail: 78px; }
+            .pp-thumb { width: 62px; height: 62px; }
         }
 
         @media (max-width: 420px) {
@@ -755,10 +841,10 @@
                 <div class="pp-hero">
                     <div class="pp-media">
                         <div class="pp-main-img">
-                            <span class="pp-badge" id="ppBadge" hidden></span>
+                            <div class="pp-thumbs" id="ppThumbs" hidden></div>
                             <img id="ppImg" alt="" onerror="this.style.display='none'">
+                            <span class="pp-badge" id="ppBadge" hidden></span>
                         </div>
-                        <div class="pp-thumbs" id="ppThumbs" hidden></div>
                     </div>
 
                     <div class="pp-info">
@@ -826,6 +912,13 @@
             </section>
         </div>
     </main>
+    <dialog id="ppGalleryDialog" class="pg-dialog" aria-labelledby="ppGalleryTitle" closedby="any">
+        <div class="pg-head">
+            <h2 id="ppGalleryTitle">Imágenes del producto</h2>
+            <button type="button" class="pg-close" id="ppGalleryClose" aria-label="Cerrar galería" autofocus>&times;</button>
+        </div>
+        <div class="pg-grid" id="ppGalleryGrid"></div>
+    </dialog>
     <div class="pp-buybar" id="ppBuybar" aria-label="Acciones de compra" hidden>
         <div class="pp-buybar-inner">
             <div class="pp-qty" aria-label="Cantidad">
@@ -1058,6 +1151,9 @@
             var stateBox = el('ppState');
             var img = el('ppImg');
             var thumbs = el('ppThumbs');
+            var galleryDialog = el('ppGalleryDialog');
+            var galleryGrid = el('ppGalleryGrid');
+            var galleryClose = el('ppGalleryClose');
             var nameEl = el('ppName');
             var subEl = el('ppSub');
             var badge = el('ppBadge');
@@ -1199,13 +1295,38 @@
                 img.src = state.gallery[state.index];
                 if (state.gallery.length > 1) {
                     thumbs.hidden = false;
-                    thumbs.innerHTML = state.gallery.map(function (src, i) {
+                    var visible = state.gallery.slice(0, 4).map(function (src, i) {
                         return '<button type="button" class="pp-thumb' + (i === state.index ? ' is-active' : '') + '" data-index="' + i + '" aria-label="Ver imagen ' + (i + 1) + '"><img src="' + escHtml(src) + '" alt="" loading="lazy" decoding="async"></button>';
-                    }).join('');
+                    });
+                    if (state.gallery.length > 4) {
+                        var extra = state.gallery.length - 4;
+                        visible.push('<button type="button" class="pp-thumb pp-thumb-more' + (state.index >= 4 ? ' is-active' : '') + '" data-gallery-open aria-label="Ver ' + extra + ' imágenes adicionales"><img src="' + escHtml(state.gallery[state.index >= 4 ? state.index : 4]) + '" alt="" loading="lazy" decoding="async"><span>+' + extra + '</span></button>');
+                    }
+                    thumbs.innerHTML = visible.join('');
                 } else {
                     thumbs.hidden = true;
                     thumbs.innerHTML = '';
                 }
+            }
+
+            function renderGalleryDialog() {
+                if (!galleryGrid) return;
+                galleryGrid.innerHTML = state.gallery.map(function (src, i) {
+                    return '<button type="button' + (i === state.index ? ' class="is-active"' : '') + '" data-index="' + i + '" aria-label="Ver imagen ' + (i + 1) + '"><img src="' + escHtml(src) + '" alt="" loading="lazy" decoding="async"></button>';
+                }).join('');
+            }
+
+            function openGalleryDialog() {
+                if (!galleryDialog || !state.gallery.length) return;
+                renderGalleryDialog();
+                if (galleryDialog.showModal) galleryDialog.showModal();
+                else galleryDialog.setAttribute('open', '');
+            }
+
+            function closeGalleryDialog() {
+                if (!galleryDialog) return;
+                if (galleryDialog.close) galleryDialog.close();
+                else galleryDialog.removeAttribute('open');
             }
 
             function renderPrice() {
@@ -1383,10 +1504,23 @@
                 renderPrice();
             });
             thumbs.addEventListener('click', function (e) {
+                if (e.target.closest('[data-gallery-open]')) {
+                    openGalleryDialog();
+                    return;
+                }
                 var b = e.target.closest('[data-index]');
                 if (!b) return;
                 state.index = Number(b.dataset.index) || 0;
                 renderGallery();
+            });
+            if (galleryClose) galleryClose.addEventListener('click', closeGalleryDialog);
+            if (galleryGrid) galleryGrid.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-index]');
+                if (!b) return;
+                state.index = Number(b.dataset.index) || 0;
+                renderGallery();
+                renderGalleryDialog();
+                closeGalleryDialog();
             });
             syncQty();
             if (qtyDec) qtyDec.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.max(1, qty - 1); syncQty(); });
