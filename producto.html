@@ -33,7 +33,7 @@
             --pp-card: var(--gh-card-bg, #ffffff);
         }
         [hidden] { display: none !important; }
-        body { background: var(--pp-bg); color: var(--pp-ink); }
+        body { background: var(--pp-bg); color: var(--pp-ink); padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
         /* ===== Page loader ===== */
         /* ===== Product page ===== */
@@ -310,6 +310,21 @@
             gap: 10px;
             margin-top: 16px;
         }
+        .pp-actions-secondary { margin-top: 10px; }
+
+        .pp-buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--pp-bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--pp-line); box-shadow: 0 -10px 30px rgba(17,24,39,.06); }
+        .pp-buybar[hidden] { display: none !important; }
+        .pp-buybar-inner { width: min(100%, 1320px); margin: 0 auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .pp-qty { display: inline-flex; align-items: center; border: 1px solid var(--pp-line); border-radius: 14px; background: var(--pp-card); min-height: 50px; flex: 0 0 auto; overflow: hidden; }
+        .pp-qty-btn { width: 42px; min-width: 42px; height: 48px; border: 0; background: transparent; color: var(--pp-ink); font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+        .pp-qty-btn:hover { background: color-mix(in srgb, var(--pp-brand) 8%, transparent); }
+        .pp-qty-btn:active { transform: scale(.96); }
+        .pp-qty-val { min-width: 34px; padding: 0 4px; text-align: center; color: var(--pp-ink); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .pp-cartadd { width: 52px; min-width: 52px; height: 50px; padding: 0; flex: 0 0 auto; border-color: color-mix(in srgb, var(--pp-brand) 35%, transparent); background: color-mix(in srgb, var(--pp-brand) 8%, var(--pp-bg)); color: var(--pp-brand-dark); }
+        .pp-cartadd .pp-cartadd-text { display: none; }
+        .pp-buynow { flex: 1 1 160px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pp-buynow span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .pp-buybar .pp-btn:disabled, .pp-buybar .pp-qty-btn:disabled { opacity: .5; cursor: not-allowed; }
         .pp-btn {
             display: inline-flex;
             align-items: center;
@@ -674,6 +689,24 @@
             .pp-card-name { font-size: 12px; }
             .pp-price-row { align-items: flex-start; }
         }
+
+        @media (max-width: 420px) {
+            .pp-buybar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .pp-buybar-inner { gap: 8px; }
+            .pp-qty-btn { width: 38px; min-width: 38px; }
+            .pp-qty-val { min-width: 28px; font-size: 13px; }
+            .pp-cartadd { width: 48px; min-width: 48px; }
+            .pp-buynow { padding-inline: 14px; font-size: 13px; }
+        }
+        @media (max-width: 360px) {
+            .pp-buybar-inner { gap: 6px; }
+            .pp-qty-btn { width: 34px; min-width: 34px; height: 46px; }
+            .pp-qty { min-height: 48px; }
+            .pp-qty-val { min-width: 24px; font-size: 12px; }
+            .pp-cartadd { width: 46px; min-width: 46px; height: 48px; }
+            .pp-buynow { min-height: 48px; padding-inline: 10px; }
+            .pp-buynow span { font-size: 12px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; } .pp-card, .pp-thumb, .pp-btn, .cd-panel, .md-panel { transition: none !important; }
         }
@@ -747,15 +780,7 @@
                         <p class="pp-rate" id="ppRate" hidden></p>
                         <p class="pp-stock" id="ppStock"></p>
 
-                        <div class="pp-actions">
-                            <button type="button" class="pp-btn pp-btn-buy" id="ppAdd">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                                <span id="ppAddLabel">Agregar al carrito</span>
-                            </button>
-                            <button type="button" class="pp-btn pp-btn-buy" id="ppBuyNow">
-                                Comprar ahora
-                                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </button>
+                        <div class="pp-actions pp-actions-secondary">
                             <div class="pp-share-wrap">
                                 <button type="button" class="pp-btn pp-btn-icon" id="ppShare" aria-label="Compartir producto" aria-haspopup="true" aria-expanded="false">
                                     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
@@ -801,6 +826,23 @@
             </section>
         </div>
     </main>
+    <div class="pp-buybar" id="ppBuybar" aria-label="Acciones de compra" hidden>
+        <div class="pp-buybar-inner">
+            <div class="pp-qty" aria-label="Cantidad">
+                <button type="button" class="pp-qty-btn" id="ppQtyDec" aria-label="Disminuir cantidad">−</button>
+                <span class="pp-qty-val" id="ppQtyVal" aria-live="polite">1</span>
+                <button type="button" class="pp-qty-btn" id="ppQtyInc" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <button type="button" class="pp-btn pp-btn-icon pp-cartadd" id="ppAdd" aria-label="Agregar al carrito" title="Agregar al carrito">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="pp-cartadd-text" id="ppAddLabel">Agregar</span>
+            </button>
+            <button type="button" class="pp-btn pp-btn-primary pp-buynow" id="ppBuyNow">
+                <span>Comprar ahora</span>
+            </button>
+        </div>
+    </div>
+
 
     <footer id="ubicacion" class="py-12 px-4 sm:px-8 border-t border-purple-100 relative z-20 scroll-mt-20" style="background: linear-gradient(180deg, var(--pp-bg) 0%, var(--pp-soft) 100%);">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -1036,6 +1078,10 @@
             var addBtn = el('ppAdd');
             var addLabel = el('ppAddLabel');
             var buyNow = el('ppBuyNow');
+            var buybar = el('ppBuybar');
+            var qtyDec = el('ppQtyDec');
+            var qtyInc = el('ppQtyInc');
+            var qtyVal = el('ppQtyVal');
             var favBtn = el('ppFav');
             var shareBtn = el('ppShare');
             var sharePop = el('ppSharePop');
@@ -1107,6 +1153,7 @@
                 stateBox.innerHTML = '<h1>Producto no disponible</h1><p>No encontramos este producto o fue retirado del catálogo.</p><a href="catalogo.html">Volver al catálogo</a>';
                 view.hidden = true;
                 related.hidden = true;
+                if (buybar) buybar.hidden = true;
                 document.title = 'Producto no disponible - ' + storeName();
             }
 
@@ -1193,6 +1240,7 @@
                 state.product = p;
                 state.gallery = galleryOf(p);
                 state.index = 0;
+                if (buybar) buybar.hidden = false;
                 renderCrumbs(p);
                 nameEl.textContent = p.name || '';
                 subEl.textContent = p.sub || '';
@@ -1217,8 +1265,11 @@
                     stockEl.textContent = out ? 'Agotado por ahora' : 'Disponible';
                     stockEl.classList.toggle('is-out', out);
                 }
-                addBtn.disabled = stock != null && Number(stock) <= 0;
-                buyNow.disabled = addBtn.disabled;
+                var outOfStock = stock != null && Number(stock) <= 0;
+                addBtn.disabled = outOfStock;
+                buyNow.disabled = outOfStock;
+                if (qtyDec) qtyDec.disabled = outOfStock || qty <= 1;
+                if (qtyInc) qtyInc.disabled = outOfStock || qty >= 99;
                 addBtn.style.opacity = addBtn.disabled ? '.5' : '';
                 buyNow.style.opacity = buyNow.disabled ? '.5' : '';
 
@@ -1301,12 +1352,23 @@
                 favBtn.setAttribute('aria-label', active ? 'Quitar de favoritos' : 'Agregar a favoritos');
             }
 
+            var qty = 1;
+            function syncQty() {
+                qty = Math.max(1, Math.min(99, Number(qty) || 1));
+                if (qtyVal) qtyVal.textContent = String(qty);
+                if (qtyDec) qtyDec.disabled = (addBtn && addBtn.disabled) || qty <= 1;
+                if (qtyInc) qtyInc.disabled = (addBtn && addBtn.disabled) || qty >= 99;
+            }
+
             function addToCart() {
                 if (!state.product || !window.GigaCart) return false;
                 var p = state.product;
-                GigaCart.add({ id: p.id, name: p.name, price: Number(p.price || 0), img: resolveImg(p.image, 300) });
-                addLabel.textContent = 'Agregado al carrito';
-                setTimeout(function () { addLabel.textContent = 'Agregar al carrito'; }, 1600);
+                var n = Math.max(1, Math.min(99, Number(qty) || 1));
+                for (var i = 0; i < n; i++) {
+                    GigaCart.add({ id: p.id, name: p.name, price: Number(p.price || 0), img: resolveImg(p.image, 300) });
+                }
+                addLabel.textContent = n > 1 ? 'Agregados' : 'Agregado';
+                setTimeout(function () { addLabel.textContent = 'Agregar'; }, 1400);
                 return true;
             }
 
@@ -1327,6 +1389,9 @@
                 state.index = Number(b.dataset.index) || 0;
                 renderGallery();
             });
+            syncQty();
+            if (qtyDec) qtyDec.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.max(1, qty - 1); syncQty(); });
+            if (qtyInc) qtyInc.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.min(99, qty + 1); syncQty(); });
             addBtn.addEventListener('click', addToCart);
             buyNow.addEventListener('click', function () {
                 if (!addToCart()) return;
