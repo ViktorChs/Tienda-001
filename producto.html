@@ -43,7 +43,7 @@
             padding: 96px 0 56px;
         }
         .pp-wrap {
-            width: min(1500px, calc(100% - 40px));
+            width: min(100% - 48px, 1320px);
             margin: 0 auto;
         }
         .pp-crumbs {
@@ -110,8 +110,8 @@
 
         .pp-hero {
             display: grid;
-            grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr);
-            gap: clamp(28px, 4vw, 64px);
+            grid-template-columns: minmax(0, min(42vw, 580px)) minmax(0, 1fr);
+            gap: clamp(20px, 2.4vw, 44px);
             align-items: start;
         }
         .pp-media {
@@ -121,12 +121,13 @@
             flex-direction: column;
             gap: 14px;
             align-self: start;
+            width: min(100%, 580px);
         }
         .pp-main-img {
             position: relative;
             aspect-ratio: 1 / 1;
-            width: min(100%, min(68svh, 720px));
-            max-height: min(68svh, 720px);
+            width: 100%;
+            max-height: min(62svh, 580px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,8 +167,8 @@
             gap: 10px;
         }
         .pp-thumb {
-            width: 84px;
-            height: 84px;
+            width: 76px;
+            height: 76px;
             padding: 0;
             overflow: hidden;
             border: 2px solid transparent;
@@ -186,7 +187,7 @@
             box-sizing: border-box;
         }
 
-        .pp-info { min-width: 0; padding-top: 4px; }
+        .pp-info { min-width: 0; padding-top: 4px; max-width: 640px; }
         .pp-kicker {
             display: inline-flex;
             align-items: center;
@@ -203,27 +204,28 @@
             text-transform: uppercase;
         }
         .pp-title {
-            margin: 0 0 10px;
+            margin: 0 0 8px;
             color: var(--pp-ink);
-            font-size: clamp(2rem, 3.8vw, 3.45rem);
+            font-size: clamp(1.7rem, 2.2vw, 2.8rem);
             font-weight: 850;
-            line-height: 1.04;
-            letter-spacing: -.035em;
+            line-height: 1.06;
+            letter-spacing: -.03em;
             text-wrap: balance;
         }
         .pp-sub {
-            margin: 0 0 22px;
+            margin: 10px 0 0;
             color: var(--pp-muted);
-            font-size: clamp(14px, 1.2vw, 17px);
-            line-height: 1.55;
+            font-size: clamp(.9rem, .9vw, .98rem);
+            line-height: 1.5;
+            font-weight: 600;
         }
         .pp-price-row {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 18px;
-            padding: 22px 0 18px;
+            gap: 16px;
+            padding: 16px 0 14px;
             border-top: 1px solid var(--pp-line);
             border-bottom: 1px solid var(--pp-line);
         }
@@ -238,11 +240,12 @@
         }
         .pp-price {
             display: block;
+            margin-top: 2px;
             color: var(--pp-ink);
-            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-size: clamp(1.65rem, 2.05vw, 2.55rem);
             font-weight: 900;
             line-height: 1;
-            letter-spacing: -.035em;
+            letter-spacing: -.03em;
         }
         .pp-was {
             display: inline-block;
@@ -305,7 +308,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 22px;
+            margin-top: 16px;
         }
         .pp-btn {
             display: inline-flex;
@@ -381,8 +384,8 @@
         .pp-share-pop svg { width: 17px; height: 17px; flex-shrink: 0; }
 
         .pp-info .pp-block {
-            margin-top: 26px;
-            padding-top: 22px;
+            margin-top: 22px;
+            padding-top: 18px;
             border-top: 1px solid var(--pp-line);
         }
         .pp-details {
