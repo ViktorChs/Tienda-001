@@ -2867,7 +2867,9 @@ var VIEW_ICO = {
           };
         }).catch(function (err) {
           box.className = '';
-          box.innerHTML = '<div class="card empty" style="padding:16px">No se pudo cargar la cotizacion.<br><span class="muted">' + esc(err && err.message || 'Error de red') + '</span></div>';
+          box.innerHTML = '<div class="card empty" style="padding:16px">No se pudo cargar la cotizacion.<br><span class="muted">' + esc(err && err.message || 'Error de red') + '</span>' +
+            '<button type="button" class="btn sm" id="retryRate">Reintentar</button>';
+          document.getElementById('retryRate').addEventListener('click', function () { openRateModal(); });
         });
       }
 
