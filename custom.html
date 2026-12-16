@@ -776,7 +776,8 @@
                 return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
             function ghImg(v, w) { return (window.GigaSB && GigaSB.resolveImage) ? GigaSB.resolveImage(v, w) : v; }
-            function usd(n) { return '$' + n.toFixed(2); }
+            function moneyCfg(){ var store=(window.GigaData&&GigaData.store)?GigaData.store():{}; var rate=Number(String(store.exchangeRate==null?'':store.exchangeRate).replace(',','.')); if(!isFinite(rate)||rate<=0) rate=36.5; var mode=String(store.currencyMode||'both').toLowerCase(); if(mode!=='usd'&&mode!=='bs'&&mode!=='both') mode='both'; return {rate:rate,mode:mode,cur:store.currency||'$',pos:store.currencyPosition||'before'}; }
+function usd(n) { var c=moneyCfg(); if(c.mode==='bs'){ return 'Bs. ' + (n*c.rate).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}); } var txt=n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return c.pos==='after' ? (txt+' '+c.cur) : (c.cur+txt); }
             function svg(paths, sw) {
                 return '<svg fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" viewBox="0 0 24 24">' + paths + '</svg>';
             }

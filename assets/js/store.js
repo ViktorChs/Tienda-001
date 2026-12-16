@@ -37,11 +37,32 @@
     return;
   }
 
-  var MONEY = { cur: '$', pos: 'before' };
+  var MONEY = { cur: '$', pos: 'before', rate: 36.5, mode: 'both' };
+
+  function normalizeRate(v) {
+    var n = Number(String(v == null ? '' : v).replace(',', '.'));
+    return (isFinite(n) && n > 0) ? n : 36.5;
+  }
+  function normalizeMode(v) {
+    v = String(v || 'both').toLowerCase();
+    return (v === 'usd' || v === 'bs' || v === 'both') ? v : 'both';
+  }
+  window.GHCurrency = {
+    rate: function () { return MONEY.rate; },
+    mode: function () { return MONEY.mode; },
+    defaultCurrency: function () { return MONEY.mode === 'bs' ? 'bs' : 'usd'; },
+    showSwitch: function () { return MONEY.mode === 'both'; },
+    formatUSD: function (n) {
+      var v = (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return MONEY.pos === 'after' ? (v + ' ' + MONEY.cur) : (MONEY.cur + v);
+    },
+    formatBS: function (n) {
+      return 'Bs. ' + ((Number(n) || 0) * MONEY.rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+  };
 
   function money(n) {
-    var v = (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return MONEY.pos === 'after' ? (v + ' ' + MONEY.cur) : (MONEY.cur + v);
+    return MONEY.mode === 'bs' ? window.GHCurrency.formatBS(n) : window.GHCurrency.formatUSD(n);
   }
   function imgSrc(src, width) {
     if (window.GigaSB && GigaSB.resolveImage) return GigaSB.resolveImage(src, width);
@@ -301,6 +322,8 @@
     if (s.store) {
       MONEY.cur = s.store.currency || '$';
       MONEY.pos = s.store.currencyPosition || 'before';
+      MONEY.rate = normalizeRate(s.store.exchangeRate);
+      MONEY.mode = normalizeMode(s.store.currencyMode);
       var brand = document.querySelector('nav .font-bold');
       if (brand && s.store.name) brand.textContent = s.store.name;
       if (s.store.name) {

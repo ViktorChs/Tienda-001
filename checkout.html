@@ -422,7 +422,8 @@
             const bubble = document.getElementById('waBubble');
             const timeEl = document.getElementById('waTime');
 
-            const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            function moneyCfg(){ var store=(window.GigaData&&GigaData.store)?GigaData.store():{}; var rate=Number(String(store.exchangeRate==null?'':store.exchangeRate).replace(',','.')); if(!isFinite(rate)||rate<=0) rate=36.5; var mode=String(store.currencyMode||'both').toLowerCase(); if(mode!=='usd'&&mode!=='bs'&&mode!=='both') mode='both'; return {rate:rate,mode:mode,cur:store.currency||'$',pos:store.currencyPosition||'before'}; }
+            const fmt = v => { var c=moneyCfg(); if(c.mode==='bs'){ return 'Bs. ' + (v*c.rate).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}); } var txt=v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return c.pos==='after' ? (txt+' '+c.cur) : (c.cur+txt); };
             const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
             function render() {

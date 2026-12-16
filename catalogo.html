@@ -2642,7 +2642,16 @@
     <script src="assets/js/cart.js?v=20261208"></script>
     <script>
         (function () {
-            const RATE_BS = 36.50;
+            function currencyCfg() {
+                var store = (window.GigaData && GigaData.store) ? GigaData.store() : {};
+                var rate = Number(String(store.exchangeRate == null ? '' : store.exchangeRate).replace(',', '.'));
+                if (!isFinite(rate) || rate <= 0) rate = 36.5;
+                var mode = String(store.currencyMode || 'both').toLowerCase();
+                if (mode !== 'usd' && mode !== 'bs' && mode !== 'both') mode = 'both';
+                var cur = store.currency || '$';
+                var pos = store.currencyPosition || 'before';
+                return { rate: rate, mode: mode, cur: cur, pos: pos };
+            }
 
             const overlay = document.getElementById('productModal');
             const pmClose = document.getElementById('pmClose');
@@ -2678,8 +2687,8 @@
             let buyTimer = null;
             const favorites = new Set();
 
-            const fmtUSD = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const fmtBS = v => 'Bs. ' + (v * RATE_BS).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const fmtUSD = v => { var c = currencyCfg(); var txt = v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return c.pos === 'after' ? (txt + ' ' + c.cur) : (c.cur + txt); };
+            const fmtBS = v => { var c = currencyCfg(); return 'Bs. ' + (v * c.rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
             function readCard(card) {
                 const img = card.querySelector('img');
@@ -2709,20 +2718,24 @@
 
             function renderPrice() {
                 if (!current) return;
+                const c = currencyCfg();
+                if (c.mode !== 'both') currency = c.mode;
+                const showSwitch = c.mode === 'both';
+                pmSwitch.hidden = !showSwitch;
                 const hasOrig = current.original && current.original > current.usd;
                 if (currency === 'usd') {
-                    pmPriceLabel.textContent = 'Precio USD';
+                    pmPriceLabel.textContent = c.mode === 'usd' ? 'Precio' : 'Precio USD';
                     pmPrice.textContent = fmtUSD(current.usd);
                     if (hasOrig) { pmWas.textContent = fmtUSD(current.original); pmWas.hidden = false; }
                     else { pmWas.hidden = true; }
                     pmRate.hidden = true;
                 } else {
-                    pmPriceLabel.textContent = 'Precio Ref (Bs)';
+                    pmPriceLabel.textContent = c.mode === 'bs' ? 'Precio' : 'Precio Ref (Bs)';
                     pmPrice.textContent = fmtBS(current.usd);
                     if (hasOrig) { pmWas.textContent = fmtBS(current.original); pmWas.hidden = false; }
                     else { pmWas.hidden = true; }
-                    pmRate.textContent = 'Tasa de referencia 1 USD = ' + RATE_BS.toLocaleString('es-VE', { minimumFractionDigits: 2 }) + ' Bs';
-                    pmRate.hidden = false;
+                    pmRate.textContent = c.mode === 'both' ? ('Tasa de referencia 1 USD = ' + c.rate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs') : '';
+                    pmRate.hidden = c.mode !== 'both';
                 }
                 pmSwitch.dataset.active = currency;
                 pmSwitch.querySelectorAll('.pm-switch-btn').forEach(btn => {
@@ -2869,7 +2882,7 @@
 
             function openModal(card) {
                 current = readCard(card);
-                currency = 'usd';
+                currency = currencyCfg().mode === 'bs' ? 'bs' : 'usd';
                 lastFocused = document.activeElement;
                 renderContent();
                 renderPrice();
@@ -3007,7 +3020,8 @@
             const cdKeep = document.getElementById('cdKeep');
             const btt = document.getElementById('backToTop');
 
-            const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            function moneyCfg(){ var store=(window.GigaData&&GigaData.store)?GigaData.store():{}; var rate=Number(String(store.exchangeRate==null?'':store.exchangeRate).replace(',','.')); if(!isFinite(rate)||rate<=0) rate=36.5; var mode=String(store.currencyMode||'both').toLowerCase(); if(mode!=='usd'&&mode!=='bs'&&mode!=='both') mode='both'; return {rate:rate,mode:mode,cur:store.currency||'$',pos:store.currencyPosition||'before'}; }
+            const fmt = v => { var c=moneyCfg(); if(c.mode==='bs'){ return 'Bs. ' + (v*c.rate).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}); } var txt=v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return c.pos==='after' ? (txt+' '+c.cur) : (c.cur+txt); };
             const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
             function renderBadge() {

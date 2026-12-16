@@ -2646,11 +2646,13 @@ var VIEW_ICO = {
           '<div class="field"><label for="logo_size_d">Desktop</label><input type="number" id="logo_size_d" min="30" max="200" step="5" value="' + esc(lsD) + '"></div>' +
         '</div><p class="desc" style="margin:4px 0 0">100 = tamaño normal. Ajusta si el logo se ve muy pequeño o grande en cada dispositivo.</p></div></div>';
       var cardStore = '<div class="card"><h3>Tienda</h3><p class="desc">Datos generales y de contacto.</p><div class="row">' +
-        fld('store.name', 'Nombre', store.name) + fld('store.whatsapp', 'WhatsApp (número)', store.whatsapp) +
-        fld('store.phone', 'Teléfono', store.phone) + fld('store.email', 'Correo', store.email) +
-        fld('store.hours', 'Horario (texto libre)', store.hours) + fld('store.address', 'Dirección', store.address) +
-        fld('store.currency', 'Símbolo moneda', store.currency) +
-        sel('store.currencyPosition', 'Posición moneda', [['before', 'Antes ($10)'], ['after', 'Después (10 $)']], store.currencyPosition || 'before') +
+        fld('store.name', 'Nombre', store.name) + fld('store.whatsapp', 'WhatsApp (nǧmero)', store.whatsapp) +
+        fld('store.phone', 'TelǸfono', store.phone) + fld('store.email', 'Correo', store.email) +
+        fld('store.hours', 'Horario (texto libre)', store.hours) + fld('store.address', 'Direcci��n', store.address) +
+        fld('store.currency', 'S��mbolo moneda', store.currency) +
+        sel('store.currencyPosition', 'Posici��n moneda', [['before', 'Antes ($10)'], ['after', 'DespuǸs (10 $)']], store.currencyPosition || 'before') +
+        '<div class="field"><label>Tasa USD → Bs</label><input type="number" min="0.01" step="0.01" data-set="store.exchangeRate" value="' + esc(store.exchangeRate == null || store.exchangeRate === '' ? '36.5' : store.exchangeRate) + '"><p class="desc" style="margin:6px 0 0">Precio en Bs = USD × tasa.</p></div>' +
+        sel('store.currencyMode', 'Moneda visible', [['both', 'USD y Bolívares'], ['usd', 'Solo USD'], ['bs', 'Solo Bolívares']], store.currencyMode || 'both') +
         '</div><div class="check"><input type="checkbox" id="st_open"' + (store.open !== false ? ' checked' : '') + '><span>Tienda abierta (interruptor general)</span></div>' +
         '<p class="desc" style="margin:4px 0 0">Si lo desmarcas, la tienda se muestra cerrada sin importar el horario.</p>' +
         '<div class="field"><label>Mensaje de tienda cerrada</label><input type="text" id="st_closed" placeholder="Déjalo vacío para usar el mensaje automático" value="' + esc(store.closedMessage || '') + '"></div>' +
@@ -2874,6 +2876,10 @@ var VIEW_ICO = {
       tablet: Math.max(30, Math.min(200, Number($('#logo_size_t').value) || 100)),
       desktop: Math.max(30, Math.min(200, Number($('#logo_size_d').value) || 100))
     };
+    var rate = parseFloat(String(out.store.exchangeRate == null ? '' : out.store.exchangeRate).replace(',', '.'));
+    out.store.exchangeRate = (isFinite(rate) && rate > 0) ? rate : 36.5;
+    var cm = String(out.store.currencyMode || 'both').toLowerCase();
+    out.store.currencyMode = (cm === 'usd' || cm === 'bs' || cm === 'both') ? cm : 'both';
     (out.sections || []).forEach(function (sec, i) {
       var cb = root.querySelector('[data-visible="' + i + '"]'); var ps = root.querySelector('[data-pos="' + i + '"]');
       if (cb) sec.visible = cb.checked;

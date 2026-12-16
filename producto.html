@@ -1144,8 +1144,17 @@
         (function () {
             'use strict';
 
-            var RATE_BS = 36.50;
             var state = { product: null, currency: 'usd', gallery: [], index: 0 };
+            function currencyCfg() {
+                var store = (window.GigaData && GigaData.store) ? GigaData.store() : {};
+                var rate = Number(String(store.exchangeRate == null ? '' : store.exchangeRate).replace(',', '.'));
+                if (!isFinite(rate) || rate <= 0) rate = 36.5;
+                var mode = String(store.currencyMode || 'both').toLowerCase();
+                if (mode !== 'usd' && mode !== 'bs' && mode !== 'both') mode = 'both';
+                var cur = store.currency || '$';
+                var pos = store.currencyPosition || 'before';
+                return { rate: rate, mode: mode, cur: cur, pos: pos };
+            }
             var el = function (id) { return document.getElementById(id); };
             var view = el('ppView');
             var stateBox = el('ppState');
@@ -1194,10 +1203,16 @@
                 return (window.GigaSB && GigaSB.resolveImage) ? GigaSB.resolveImage(u, w || 1200) : u;
             };
             var moneyUSD = function (v) {
-                return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                var c = currencyCfg();
+                var txt = Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                return c.pos === 'after' ? (txt + ' ' + c.cur) : (c.cur + txt);
             };
             var moneyBS = function (v) {
-                return 'Bs. ' + (Number(v || 0) * RATE_BS).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                var c = currencyCfg();
+                return 'Bs. ' + (Number(v || 0) * c.rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            };
+            var moneyByMode = function (v) {
+                return currencyCfg().mode === 'bs' ? moneyBS(v) : moneyUSD(v);
             };
             var storeName = function () {
                 var s = window.GigaData && GigaData.store ? GigaData.store() : {};
@@ -1332,15 +1347,19 @@
             function renderPrice() {
                 var p = state.product;
                 if (!p) return;
+                var c = currencyCfg();
+                if (c.mode !== 'both') state.currency = c.mode;
+                var showSwitch = c.mode === 'both';
+                switchEl.hidden = !showSwitch;
                 if (state.currency === 'usd') {
-                    priceLabel.textContent = 'Precio USD';
+                    priceLabel.textContent = c.mode === 'usd' ? 'Precio' : 'Precio USD';
                     priceEl.textContent = moneyUSD(p.price);
                     rateEl.hidden = true;
                 } else {
-                    priceLabel.textContent = 'Precio Ref (Bs)';
+                    priceLabel.textContent = c.mode === 'bs' ? 'Precio' : 'Precio Ref (Bs)';
                     priceEl.textContent = moneyBS(p.price);
-                    rateEl.textContent = 'Tasa de referencia 1 USD = ' + RATE_BS.toLocaleString('es-VE', { minimumFractionDigits: 2 }) + ' Bs';
-                    rateEl.hidden = false;
+                    rateEl.textContent = c.mode === 'both' ? ('Tasa de referencia 1 USD = ' + c.rate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs') : '';
+                    rateEl.hidden = c.mode !== 'both';
                 }
                 switchEl.dataset.active = state.currency;
                 switchEl.querySelectorAll('button').forEach(function (b) {
@@ -1434,7 +1453,7 @@
                         '<div class="pp-card-img"><img src="' + escHtml(resolveImg(x.image, 520)) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>' +
                         '<div class="pp-card-body"><span class="pp-card-name">' + escHtml(x.name) + '</span>' +
                         (x.sub ? '<span class="pp-card-sub">' + escHtml(x.sub) + '</span>' : '') +
-                        '<span class="pp-card-price">' + moneyUSD(x.price) + '</span></div></a>';
+                        '<span class="pp-card-price">' + moneyByMode(x.price) + '</span></div></a>';
                 }).join('');
                 if (p.category_name) el('ppRelatedAll').href = 'catalogo.html?cat=' + encodeURIComponent(p.category_name);
             }
