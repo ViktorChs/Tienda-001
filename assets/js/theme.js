@@ -63,42 +63,9 @@
         apply(current === 'dark' ? 'light' : 'dark', true);
     }
 
-    function findAnchor() {
-        var explicit = document.querySelector('[data-gh-theme-anchor]');
-        if (explicit) return explicit;
-        var nav = document.querySelector('nav.fixed.top-0') || document.querySelector('header nav') || document.querySelector('nav');
-        if (!nav) return null;
-        var kids = Array.prototype.slice.call(nav.children).filter(function (el) { return el.nodeType === 1; });
-        for (var i = kids.length - 1; i >= 0; i--) {
-            if (kids[i].querySelector && kids[i].querySelector('button, a[title="Carrito"], a[title="Carrito "]')) return kids[i];
-        }
-        return kids[kids.length - 1] || nav;
-    }
+    // Toggle visual desactivado en storefront; el tema se controla desde admin (GHTheme.setDefault/getDefault).
+    function mount() {}
 
-    function mount() {
-        var anchor = findAnchor();
-        btn = document.createElement('button');
-        btn.id = 'ghThemeToggle';
-        btn.type = 'button';
-        btn.className = 'gh-theme-toggle';
-        btn.innerHTML = SUN + MOON;
-        btn.addEventListener('click', toggle);
-        if (anchor && anchor.classList && /flex/.test(anchor.className)) {
-            anchor.insertBefore(btn, anchor.firstChild);
-        } else if (anchor) {
-            anchor.appendChild(btn);
-        } else {
-            btn.classList.add('gh-theme-float');
-            document.body.appendChild(btn);
-        }
-        syncButton();
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', mount);
-    } else {
-        mount();
-    }
 
     if (mq && mq.addEventListener) {
         mq.addEventListener('change', function () { if (!stored()) apply(defaultTheme, false); });
