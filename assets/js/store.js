@@ -272,7 +272,7 @@
       var delay = (-Math.random() * dur).toFixed(2);
       if (deco.snow) {
         s.textContent = '❄';
-        s.style.cssText = 'position:absolute;top:-2rem;left:' + left + '%;color:#e0f2fe;font-size:' + (10 + Math.random() * 14) + 'px;animation:ghFall ' + dur + 's linear ' + delay + 's infinite';
+        s.style.cssText = 'position:absolute;top:-2rem;left:' + left + '%;color:#ffffff;font-size:' + (10 + Math.random() * 14) + 'px;animation:ghFall ' + dur + 's linear ' + delay + 's infinite';
       } else {
         s.textContent = '🦇';
         s.style.cssText = 'position:absolute;top:-2rem;left:' + left + '%;font-size:' + (12 + Math.random() * 12) + 'px;animation:ghFall ' + dur + 's linear ' + delay + 's infinite';
