@@ -2645,15 +2645,16 @@ var VIEW_ICO = {
           '<div class="field"><label for="logo_size_t">Tablet</label><input type="number" id="logo_size_t" min="30" max="200" step="5" value="' + esc(lsT) + '"></div>' +
           '<div class="field"><label for="logo_size_d">Desktop</label><input type="number" id="logo_size_d" min="30" max="200" step="5" value="' + esc(lsD) + '"></div>' +
         '</div><p class="desc" style="margin:4px 0 0">100 = tamaño normal. Ajusta si el logo se ve muy pequeño o grande en cada dispositivo.</p></div></div>';
-      var cardStore = '<div class="card"><h3>Tienda</h3><p class="desc">Datos generales y de contacto.</p><div class="row">' +
-        fld('store.name', 'Nombre', store.name) + fld('store.whatsapp', 'WhatsApp (nǧmero)', store.whatsapp) +
-        fld('store.phone', 'TelǸfono', store.phone) + fld('store.email', 'Correo', store.email) +
-        fld('store.hours', 'Horario (texto libre)', store.hours) + fld('store.address', 'Direcci��n', store.address) +
-        fld('store.currency', 'S��mbolo moneda', store.currency) +
-        sel('store.currencyPosition', 'Posici��n moneda', [['before', 'Antes ($10)'], ['after', 'DespuǸs (10 $)']], store.currencyPosition || 'before') +
-        '<div class="field"><label>Tasa USD → Bs</label><input type="number" min="0.01" step="0.01" data-set="store.exchangeRate" value="' + esc(store.exchangeRate == null || store.exchangeRate === '' ? '36.5' : store.exchangeRate) + '"><p class="desc" style="margin:6px 0 0">Precio en Bs = USD × tasa.</p></div>' +
-        sel('store.currencyMode', 'Moneda visible', [['both', 'USD y Bolívares'], ['usd', 'Solo USD'], ['bs', 'Solo Bolívares']], store.currencyMode || 'both') +
-        '</div><div class="check"><input type="checkbox" id="st_open"' + (store.open !== false ? ' checked' : '') + '><span>Tienda abierta (interruptor general)</span></div>' +
+        var cardStore = '<div class="card"><h3>Tienda</h3><p class="desc">Datos generales y de contacto.</p><div class="row">' +
+          fld('store.name', 'Nombre', store.name) + fld('store.whatsapp', 'WhatsApp (numero)', store.whatsapp) +
+          fld('store.phone', 'Telefono', store.phone) + fld('store.email', 'Correo', store.email) +
+          fld('store.hours', 'Horario (texto libre)', store.hours) + fld('store.address', 'Direccion', store.address) +
+          fld('store.currency', 'Simbolo moneda', store.currency) +
+          sel('store.currencyPosition', 'Posicion moneda', [['before', 'Antes ($10)'], ['after', 'Despues (10 $)']], store.currencyPosition || 'before') +
+          '<div class="field"><label>Tasa USD -> Bs</label><input type="number" min="0.01" step="0.01" data-set="store.exchangeRate" id="storeExchangeRate" value="' + esc(store.exchangeRate == null || store.exchangeRate === '' ? '36.5' : store.exchangeRate) + '">' +
+          '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="btnRateToday">Mirar cotizacion de hoy</button><span class="desc" style="margin:0">Precio en Bs = USD x tasa.</span></div></div>' +
+          sel('store.currencyMode', 'Moneda visible', [['both', 'USD y Bol��vares'], ['usd', 'Solo USD'], ['bs', 'Solo Bol��vares']], store.currencyMode || 'both') +
+          '</div><div class="check"><input type="checkbox" id="st_open"' + (store.open !== false ? ' checked' : '') + '><span>Tienda abierta (interruptor general)</span></div>' +
         '<p class="desc" style="margin:4px 0 0">Si lo desmarcas, la tienda se muestra cerrada sin importar el horario.</p>' +
         '<div class="field"><label>Mensaje de tienda cerrada</label><input type="text" id="st_closed" placeholder="Déjalo vacío para usar el mensaje automático" value="' + esc(store.closedMessage || '') + '"></div>' +
         '<div style="margin-top:14px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Páginas públicas</label>' +
@@ -2809,6 +2810,66 @@ var VIEW_ICO = {
       }
 
       if (saveBtn) saveBtn.addEventListener('click', function () { saveHome(s); });
+
+      var rateBtn = $('#btnRateToday', mount);
+      if (rateBtn) rateBtn.addEventListener('click', function () { openRateModal(); });
+
+      function openRateModal() {
+        var m = openModal({
+          title: 'Tasa del dia',
+          body: '<div id="rateModalBody" class="muted">Cargando cotizaciones...</div>',
+          buttons: [
+            { label: 'Usar personalizado', class: 'btn', onClick: function () { m.close(); var inp = $('#storeExchangeRate', mount); if (inp) { inp.focus(); inp.select(); } } },
+            { label: 'Cerrar', class: 'btn ghost', onClick: function () { m.close(); } }
+          ]
+        });
+        var box = $('#rateModalBody', m.body);
+        fetch('https://ve.dolarapi.com/v1/dolares').then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (list) {
+          if (!Array.isArray(list)) throw new Error('Respuesta invalida');
+          var oficial = list.find(function (x) { return x && x.fuente === 'oficial'; });
+          var paralelo = list.find(function (x) { return x && x.fuente === 'paralelo'; });
+          function fmtDate(iso) {
+            if (!iso) return '';
+            try { return new Date(iso).toLocaleString('es-VE', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return String(iso); }
+          }
+          function fmtRate(v) {
+            var n = Number(v);
+            if (!isFinite(n)) return '-';
+            return n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          }
+          function card(item, label) {
+            if (!item) return '<div class="card" style="padding:14px"><strong>' + esc(label) + '</strong><p class="muted" style="margin:8px 0 0">No disponible.</p></div>';
+            var rate = Number(item.promedio);
+            var ok = isFinite(rate) && rate > 0;
+            return '<div class="card" style="padding:14px">' +
+              '<div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">' + esc(label) + '</div>' +
+              '<div style="font-size:28px;font-weight:800;margin:6px 0">Bs. ' + esc(fmtRate(rate)) + '</div>' +
+              '<div class="muted" style="font-size:13px;margin-bottom:12px">' + esc(fmtDate(item.fechaActualizacion)) + '</div>' +
+              '<button type="button" class="btn primary sm" data-pick-rate="' + esc(String(rate)) + '"' + (ok ? '' : ' disabled') + '>Elegir</button>' +
+            '</div>';
+          }
+          box.className = '';
+          box.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' +
+            card(paralelo, 'Tasa paralelo') + card(oficial, 'Tasa oficial') +
+          '</div>';
+          box.onclick = function (e) {
+            var btn = e.target.closest('[data-pick-rate]');
+            if (!btn) return;
+            var val = Number(btn.getAttribute('data-pick-rate'));
+            if (!isFinite(val) || val <= 0) return;
+            var inp = $('#storeExchangeRate', mount);
+            if (inp) { inp.value = String(val); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
+            toast('Tasa actualizada: Bs. ' + fmtRate(val), 'ok');
+            m.close();
+          };
+        }).catch(function (err) {
+          box.className = '';
+          box.innerHTML = '<div class="card empty" style="padding:16px">No se pudo cargar la cotizacion.<br><span class="muted">' + esc(err && err.message || 'Error de red') + '</span></div>';
+        });
+      }
 
       function scheduleDraft() {
         if (draftTimer) clearTimeout(draftTimer);
