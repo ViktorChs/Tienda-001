@@ -105,7 +105,7 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: 800;
-            box-shadow: 0 12px 26px rgba(124, 58, 237, .28);
+            box-shadow: 0 12px 26px color-mix(in srgb, var(--pp-brand) 28%, transparent);
         }
 
         .pp-hero {
@@ -154,7 +154,7 @@
             font-size: 11px;
             font-weight: 800;
             letter-spacing: .04em;
-            box-shadow: 0 8px 20px rgba(124, 58, 237, .3);
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--pp-brand) 30%, transparent);
         }
         .pp-thumbs {
             display: flex;
@@ -328,9 +328,9 @@
             border-color: transparent;
             background: linear-gradient(135deg, color-mix(in srgb, var(--pp-brand) 82%, #fff), var(--pp-brand-dark));
             color: #fff;
-            box-shadow: 0 16px 30px rgba(124, 58, 237, .3);
+            box-shadow: 0 16px 30px color-mix(in srgb, var(--pp-brand) 30%, transparent);
         }
-        .pp-btn-primary:hover { box-shadow: 0 20px 38px rgba(124, 58, 237, .4); }
+        .pp-btn-primary:hover { box-shadow: 0 20px 38px color-mix(in srgb, var(--pp-brand) 40%, transparent); }
         .pp-btn-buy {
             flex: 1 1 160px;
             border-color: color-mix(in srgb, var(--pp-brand) 35%, transparent);
@@ -567,7 +567,7 @@
         .cd-foot { border-top: 1px solid var(--pp-line); background: var(--pp-soft); padding: 16px 22px 22px; }
         .cd-totalrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--pp-muted); font-size: 12.5px; font-weight: 700; }
         .cd-totalrow strong { color: var(--pp-ink); font-size: 18px; }
-        .cd-checkout { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border-radius: 12px; background: var(--pp-brand); color: #fff; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 10px 24px rgba(124,58,237,.28); }
+        .cd-checkout { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border-radius: 12px; background: var(--pp-brand); color: #fff; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 10px 24px color-mix(in srgb, var(--pp-brand) 28%, transparent); }
         .cd-keep { width: 100%; margin-top: 8px; padding: 10px; border: 0; background: transparent; color: var(--pp-muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 
         /* ===== Mobile menu + back to top ===== */
@@ -630,7 +630,7 @@
         .pp-nav-btn { width:40px;height:40px;border:0;background:transparent;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto; }
         .pp-nav-btn:hover { background: rgba(0,0,0,.05); }
         .pp-search { flex:1 1 220px; min-width:0; max-width:760px; height:42px; display:flex; align-items:center; gap:10px; padding:0 14px; border-radius:999px; background: rgba(127,127,127,.10); border:1px solid rgba(127,127,127,.18); }
-        .pp-search:focus-within { border-color: var(--gh-brand,#7c3aed); box-shadow: 0 0 0 3px rgba(124,58,237,.10); }
+        .pp-search:focus-within { border-color: var(--gh-brand,#7c3aed); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gh-brand, var(--pp-brand)) 10%, transparent); }
         .pp-search-ico { flex:0 0 auto; opacity:.85; }
         .pp-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:14px; color:inherit; }
         .pp-search input::placeholder { color: currentColor; opacity:.55; }
