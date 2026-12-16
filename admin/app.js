@@ -588,7 +588,7 @@
         { k: 'hidden', l: 'Oculto', r: boolTag }
       ],
       fields: [
-        { k: 'name', l: 'Nombre', req: true, step: 0 },
+        { k: 'name', l: 'Nombre', req: true, step: 0, maxLen: 80 },
         { k: 'slug', l: 'Slug (URL)', step: 0 },
         { k: 'color', l: 'Color', t: 'color', step: 0 },
         { k: 'icon', l: 'Icono SVG (opcional)', step: 0 },
@@ -794,7 +794,8 @@ var VIEW_ICO = {
     if (f.t === 'bool') {
       h += '<div class="check"><input type="checkbox" id="' + id + '" data-k="' + f.k + '"' + (val ? ' checked' : '') + '><span>Activado</span></div>';
     } else if (f.t === 'textarea') {
-      h += '<textarea id="' + id + '" data-k="' + f.k + '">' + esc(val) + '</textarea>';
+      var maxLen = f.maxLen != null ? ' maxlength="' + f.maxLen + '"' : '';
+      h += '<textarea id="' + id + '" data-k="' + f.k + '"' + maxLen + '>' + esc(val) + '</textarea>';
     } else if (f.t === 'color') {
       h += '<div style="display:flex;gap:10px;align-items:center"><input type="color" id="' + id + '" data-k="' + f.k + '" value="' + esc(val || '#7c3aed') + '"><input type="text" data-for="' + f.k + '" value="' + esc(val) + '"></div>';
     } else if (f.t === 'image') {
@@ -1544,7 +1545,7 @@ var VIEW_ICO = {
 
   var PRODUCT_FIELDS = [
     { k: 'name', l: 'Nombre del producto', req: true, step: 0 },
-    { k: 'sub', l: 'Subtítulo para la tarjeta', step: 0 },
+    { k: 'sub', l: 'Subtítulo para la tarjeta', step: 0, maxLen: 140 },
     { k: 'badge', l: 'Etiqueta promocional', t: 'badge', step: 0 },
     { k: 'price', l: 'Precio de venta', t: 'money', req: true, step: 1 },
     { k: 'original_price', l: 'Precio anterior (tachado)', t: 'money', step: 1, help: 'Se muestra solo si es mayor al precio de venta.' },
@@ -1595,8 +1596,8 @@ var VIEW_ICO = {
   }
 
   var COMBO_FIELDS = [
-    { k: 'name', l: 'Nombre', req: true, step: 0 },
-    { k: 'sub', l: 'Subtítulo', step: 0 },
+    { k: 'name', l: 'Nombre', req: true, step: 0, maxLen: 80 },
+    { k: 'sub', l: 'Subtítulo', step: 0, maxLen: 140 },
     { k: 'badge', l: 'Etiqueta', t: 'badge', step: 0 },
     { k: 'price', l: 'Precio', t: 'money', req: true, step: 1 },
     { k: 'position', l: 'Posición', t: 'number', step: 1 },

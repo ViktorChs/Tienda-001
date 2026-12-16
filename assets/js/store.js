@@ -435,9 +435,14 @@
     card.dataset.subcat = p.subcategory_name || '';
     card.dataset.img = imgSrc(p.image, 640);
     var img = card.querySelector('img');
-    if (img) { img.src = imgSrc(p.image, 600); img.alt = p.sub || p.name; }
+    if (img) {
+      var src = imgSrc(p.image, 600);
+      img.alt = p.sub || p.name || 'Producto';
+      img.onerror = function () { this.onerror = null; this.style.display = 'none'; };
+      if (src) { img.style.display = ''; img.src = src; } else { img.removeAttribute('src'); img.style.display = 'none'; }
+    }
     var h4 = card.querySelector('.product-name');
-    if (h4) h4.textContent = p.name;
+    if (h4) h4.textContent = p.name || 'Producto';
     var sub = card.querySelector('.product-sub');
     if (sub) sub.textContent = p.sub || '';
     var price = card.querySelector('.product-price') || Array.prototype.slice.call(card.querySelectorAll('span')).filter(function (s) {
@@ -445,10 +450,10 @@
     })[0];
     if (price) price.textContent = money(p.price);
     card.dataset.price = String(Number(p.price) || 0);
-    var badge = card.querySelector('span[class*="top-2"]');
+    var badge = card.querySelector('.gh-badge') || card.querySelector('span[class*="top-2"]');
     if (badge) {
-      if (p.badge) { badge.textContent = p.badge; badge.style.display = ''; }
-      else { badge.textContent = ''; badge.style.display = 'none'; }
+      if (p.badge) { badge.textContent = p.badge; badge.style.display = ''; badge.title = p.badge; }
+      else { badge.textContent = ''; badge.style.display = 'none'; badge.removeAttribute('title'); }
     }
     card.style.display = p.hidden ? 'none' : '';
   }
@@ -458,17 +463,17 @@
       '<div class="relative z-10">' +
         '<div class="w-full h-32 sm:h-44 bg-gray-50 rounded-2xl flex items-center justify-center mb-4 overflow-hidden relative">' +
           '<img src="" alt="" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">' +
-          '<span class="absolute top-2 left-2 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow" style="display:none"></span>' +
+          '<span class="gh-badge absolute top-2 left-2 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow" style="display:none;max-width:calc(100% - 1rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>' +
         '</div>' +
         '<h4 class="product-name"></h4>' +
         '<p class="product-sub"></p>' +
       '</div>' +
-      '<div class="relative z-10 flex items-center justify-between mt-3 pt-3 border-t border-gray-100">' +
-        '<span class="product-price text-gray-900 font-extrabold text-base"></span>' +
+      '<div class="relative z-10 flex items-center justify-between gap-3 mt-3 pt-3 border-t border-gray-100">' +
+        '<span class="product-price text-gray-900 font-extrabold text-base min-w-0 leading-tight"></span>' +
+        '<button class="gh-add-btn shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors shadow-sm cursor-pointer" title="Agregar al carrito" aria-label="Agregar al carrito">' +
+          '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
+        '</button>' +
       '</div>' +
-      '<button class="gh-add-btn absolute bottom-2 right-2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors shadow-sm cursor-pointer" title="Agregar al carrito" aria-label="Agregar al carrito">' +
-        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
-      '</button>' +
     '</div>';
 
   var CARD_TPL_COMPACT =
@@ -478,13 +483,13 @@
         '<p class="product-sub mb-3"></p>' +
         '<div class="w-full h-32 sm:h-44 bg-gray-50 rounded-2xl flex items-center justify-center mb-3 overflow-hidden relative">' +
           '<img src="" alt="" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">' +
-          '<span class="absolute top-2 left-2 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow" style="display:none"></span>' +
+          '<span class="gh-badge absolute top-2 left-2 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow" style="display:none;max-width:calc(100% - 1rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>' +
         '</div>' +
       '</div>' +
       '<div class="relative z-10 flex items-center justify-between gap-2 mt-auto pt-3 border-t border-gray-100">' +
-        '<span class="product-price text-gray-900 font-extrabold text-base"></span>' +
+        '<span class="product-price text-gray-900 font-extrabold text-base min-w-0 leading-tight"></span>' +
         '<button class="gh-add-btn gh-add-btn--label inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer shrink-0" title="Agregar al carrito" aria-label="Agregar al carrito">' +
-          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
+          '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
           '<span>Comprar</span>' +
         '</button>' +
       '</div>' +
