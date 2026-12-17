@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    GigaHertz - Modo oscuro (html.dark)
    Capa de overrides sobre Tailwind + CSS propio.
    ============================================================ */
@@ -18,6 +18,7 @@ html.dark {
     --gh-purple-soft: #211a38;
     --gh-purple-soft-2: #2b2150;
     --gh-footer-from: #0a0714;
+    --pp-topnav-bg: var(--pp-bg, #ffffff);
     --gh-footer-to: #0f0a1e;
     --gh-footer-border: #2a2f3a;
     --gh-footer-divider: #3a2c6b;
@@ -528,3 +529,5 @@ html.dark .gh-boot-error-in p { color: #a1a1aa; }
 }
 html.dark #gh-boot-retry { background: #f3f4f6; color: #111827; }
 #gh-boot-retry:active { transform: scale(0.98); }
+# p p T o p N a v   {   b a c k g r o u n d :   v a r ( - - p p - t o p n a v - b g )   ! i m p o r t a n t ;   b o r d e r - c o l o r :   v a r ( - - p p - l i n e )   ! i m p o r t a n t ;   }  
+ #ppTopNav { background: var(--pp-topnav-bg) !important; border-color: var(--pp-line) !important; }
