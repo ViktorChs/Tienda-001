@@ -530,4 +530,18 @@ html.dark .gh-boot-error-in p { color: #a1a1aa; }
 html.dark #gh-boot-retry { background: #f3f4f6; color: #111827; }
 #gh-boot-retry:active { transform: scale(0.98); }
 # p p T o p N a v   {   b a c k g r o u n d :   v a r ( - - p p - t o p n a v - b g )   ! i m p o r t a n t ;   b o r d e r - c o l o r :   v a r ( - - p p - l i n e )   ! i m p o r t a n t ;   }  
- #ppTopNav { background: var(--pp-topnav-bg) !important; border-color: var(--pp-line) !important; }
+ #ppTopNav { 
+  background: var(--pp-topnav-bg) !important; 
+  border-color: var(--pp-line) !important; 
+  /* Mobile: fixed bottom, Desktop: normal flow */
+  @media (max-width: 768px) {
+    position: fixed !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    z-index: 100 !important;
+  }
+  @media (min-width: 769px) {
+    position: static !important;
+    margin-top: 16px !important;
+  }
+}
