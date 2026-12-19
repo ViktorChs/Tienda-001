@@ -75,6 +75,7 @@
             white-space: nowrap;
             max-width: 100%;
         }
+        @media (max-width: 760px) { .pp-crumbs { display: none; } }
         .pp-state {
             min-height: 48vh;
             display: flex;
@@ -396,6 +397,7 @@
 
         .pp-buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--pp-bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--pp-line); box-shadow: 0 -10px 30px rgba(17,24,39,.06); }
         .pp-buybar[hidden] { display: none !important; }
+        @media (min-width: 761px) { .pp-buybar { display: none; } }
         .pp-buybar-inner { width: min(100%, 1320px); margin: 0 auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
         .pp-qty { display: inline-flex; align-items: center; border: 1px solid var(--pp-line); border-radius: 14px; background: var(--pp-card); min-height: 50px; flex: 0 0 auto; overflow: hidden; }
         .pp-qty-btn { width: 42px; min-width: 42px; height: 48px; border: 0; background: transparent; color: var(--pp-ink); font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
@@ -828,6 +830,7 @@
                 <a href="catalogo.html" id="ppCrumbSub" hidden></a>
                 <span class="sep" id="ppCrumbSepName" hidden>/</span>
                 <span class="current" id="ppCrumbName"></span>
+            </nav>
             <div id="ppState" class="pp-state">
                 <div class="pl-ring" aria-hidden="true"></div>
                 <p>Cargando producto...</p>
