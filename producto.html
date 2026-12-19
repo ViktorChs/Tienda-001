@@ -394,6 +394,13 @@
             margin-top: 16px;
         }
         .pp-actions-secondary { margin-top: 10px; }
+        .pp-buy-desktop { display: none; }
+        @media (min-width: 761px) {
+            .pp-buy-desktop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+            .pp-buy-desktop .pp-cartadd { width: auto; min-width: 0; padding: 0 18px; gap: 8px; }
+            .pp-buy-desktop .pp-cartadd .pp-cartadd-text { display: inline; }
+            .pp-buy-desktop .pp-btn:disabled, .pp-buy-desktop .pp-qty-btn:disabled { opacity: .5; cursor: not-allowed; }
+        }
 
         .pp-buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--pp-bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--pp-line); box-shadow: 0 -10px 30px rgba(17,24,39,.06); }
         .pp-buybar[hidden] { display: none !important; }
@@ -865,6 +872,21 @@
                         <p class="pp-rate" id="ppRate" hidden></p>
                         <p class="pp-stock" id="ppStock"></p>
 
+                        <div class="pp-buy-desktop" aria-label="Acciones de compra">
+                            <div class="pp-qty" aria-label="Cantidad">
+                                <button type="button" class="pp-qty-btn" id="ppQtyDecD" aria-label="Disminuir cantidad">−</button>
+                                <span class="pp-qty-val" id="ppQtyValD" aria-live="polite">1</span>
+                                <button type="button" class="pp-qty-btn" id="ppQtyIncD" aria-label="Aumentar cantidad">+</button>
+                            </div>
+                            <button type="button" class="pp-btn pp-btn-icon pp-cartadd" id="ppAddD" aria-label="Agregar al carrito" title="Agregar al carrito">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                <span class="pp-cartadd-text" id="ppAddLabelD">Agregar</span>
+                            </button>
+                            <button type="button" class="pp-btn pp-btn-primary pp-buynow" id="ppBuyNowD">
+                                <span>Comprar ahora</span>
+                            </button>
+                        </div>
+
                         <div class="pp-actions pp-actions-secondary">
                             <div class="pp-share-wrap">
                                 <button type="button" class="pp-btn pp-btn-icon" id="ppShare" aria-label="Compartir producto" aria-haspopup="true" aria-expanded="false">
@@ -1185,6 +1207,12 @@
             var qtyDec = el('ppQtyDec');
             var qtyInc = el('ppQtyInc');
             var qtyVal = el('ppQtyVal');
+            var addBtnD = el('ppAddD');
+            var addLabelD = el('ppAddLabelD');
+            var buyNowD = el('ppBuyNowD');
+            var qtyDecD = el('ppQtyDecD');
+            var qtyIncD = el('ppQtyIncD');
+            var qtyValD = el('ppQtyValD');
             var favBtn = el('ppFav');
             var shareBtn = el('ppShare');
             var sharePop = el('ppSharePop');
@@ -1406,8 +1434,12 @@
                 var outOfStock = stock != null && Number(stock) <= 0;
                 addBtn.disabled = outOfStock;
                 buyNow.disabled = outOfStock;
+                if (addBtnD) addBtnD.disabled = outOfStock;
+                if (buyNowD) buyNowD.disabled = outOfStock;
                 if (qtyDec) qtyDec.disabled = outOfStock || qty <= 1;
                 if (qtyInc) qtyInc.disabled = outOfStock || qty >= 99;
+                if (qtyDecD) qtyDecD.disabled = outOfStock || qty <= 1;
+                if (qtyIncD) qtyIncD.disabled = outOfStock || qty >= 99;
                 addBtn.style.opacity = addBtn.disabled ? '.5' : '';
                 buyNow.style.opacity = buyNow.disabled ? '.5' : '';
 
@@ -1494,8 +1526,11 @@
             function syncQty() {
                 qty = Math.max(1, Math.min(99, Number(qty) || 1));
                 if (qtyVal) qtyVal.textContent = String(qty);
+                if (qtyValD) qtyValD.textContent = String(qty);
                 if (qtyDec) qtyDec.disabled = (addBtn && addBtn.disabled) || qty <= 1;
                 if (qtyInc) qtyInc.disabled = (addBtn && addBtn.disabled) || qty >= 99;
+                if (qtyDecD) qtyDecD.disabled = (addBtn && addBtn.disabled) || qty <= 1;
+                if (qtyIncD) qtyIncD.disabled = (addBtn && addBtn.disabled) || qty >= 99;
             }
 
             function addToCart() {
@@ -1506,7 +1541,11 @@
                     GigaCart.add({ id: p.id, name: p.name, price: Number(p.price || 0), img: resolveImg(p.image, 300) });
                 }
                 addLabel.textContent = n > 1 ? 'Agregados' : 'Agregado';
-                setTimeout(function () { addLabel.textContent = 'Agregar'; }, 1400);
+                if (addLabelD) addLabelD.textContent = addLabel.textContent;
+                setTimeout(function () {
+                    addLabel.textContent = 'Agregar';
+                    if (addLabelD) addLabelD.textContent = 'Agregar';
+                }, 1400);
                 return true;
             }
 
@@ -1545,6 +1584,13 @@
             if (qtyInc) qtyInc.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.min(99, qty + 1); syncQty(); });
             addBtn.addEventListener('click', addToCart);
             buyNow.addEventListener('click', function () {
+                if (!addToCart()) return;
+                setTimeout(function () { location.href = 'checkout.html'; }, 180);
+            });
+            if (qtyDecD) qtyDecD.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.max(1, qty - 1); syncQty(); });
+            if (qtyIncD) qtyIncD.addEventListener('click', function () { if (addBtn && addBtn.disabled) return; qty = Math.min(99, qty + 1); syncQty(); });
+            if (addBtnD) addBtnD.addEventListener('click', addToCart);
+            if (buyNowD) buyNowD.addEventListener('click', function () {
                 if (!addToCart()) return;
                 setTimeout(function () { location.href = 'checkout.html'; }, 180);
             });
